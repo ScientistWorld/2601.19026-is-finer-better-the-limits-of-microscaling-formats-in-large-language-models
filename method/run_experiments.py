@@ -45,6 +45,7 @@ def run(args: argparse.Namespace) -> dict:
         },
         "normal_sweep": {},
         "per_block_inversion": {},
+        "ideal_distribution_robustness": {},
     }
 
     for sigma in sigmas:
@@ -74,6 +75,37 @@ def run(args: argparse.Namespace) -> dict:
             "mean_mse_bs16": float(np.mean(mse16)),
             "mse_ratio_bs8_over_bs16": float(np.mean(mse8) / np.mean(mse16)),
         }
+
+    distributions = {
+        "normal": lambda n: rng.normal(loc=0.0, scale=1.0, size=n),
+        "laplace": lambda n: rng.laplace(loc=0.0, scale=1.0, size=n),
+        "uniform": lambda n: rng.uniform(low=-1.0, high=1.0, size=n),
+        "student_t_df3": lambda n: rng.standard_t(df=3.0, size=n),
+        "centered_lognormal": lambda n: rng.lognormal(mean=0.0, sigma=0.75, size=n),
+    }
+    for dist_name, sampler in distributions.items():
+        x = sampler(args.num_blocks * 16).astype(np.float64, copy=False)
+        x = x - float(np.mean(x))
+        std = float(np.std(x))
+        if std > 0.0:
+            x = x / std * args.inversion_sigma
+        results["ideal_distribution_robustness"][dist_name] = {
+            "target_sigma": args.inversion_sigma,
+            "sample_sigma": float(np.std(x)),
+            "methods": {},
+        }
+        for name in ["bf16_scales", "ue4m3", "ue5m3"]:
+            scale_format, per_tensor = formats[name]
+            q8 = microscale_quantize(x, 8, scale_format, per_tensor_scale=per_tensor)
+            q16 = microscale_quantize(x, 16, scale_format, per_tensor_scale=per_tensor)
+            mse8 = mse(x, q8)
+            mse16 = mse(x, q16)
+            results["ideal_distribution_robustness"][dist_name]["methods"][name] = {
+                "mse_bs8": mse8,
+                "mse_bs16": mse16,
+                "mse_ratio_bs8_over_bs16": mse8 / mse16,
+                "inversion_present": float(mse8 > mse16),
+            }
 
     return results
 

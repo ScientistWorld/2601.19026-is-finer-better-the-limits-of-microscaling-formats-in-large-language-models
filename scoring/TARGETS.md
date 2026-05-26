@@ -14,3 +14,11 @@ Tests whether the improvement is achieved within the compact scale-format constr
 - **Metric**: `scale_mantissa_bits` (lower is better)
 - **Metric**: `requires_global_scale` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`
+
+## Additional Setting: ideal_distribution_robustness
+
+Tests whether the narrow-distribution anomaly and UE5M3 mitigation persist beyond a single Normal distribution.
+- **Metric**: `inversion_rate` (lower is better for proposed methods)
+- **Metric**: `mean_mse_ratio_bs8_over_bs16` (lower is better)
+- **Metric**: `mean_mse8_over_ue4m3` (lower is better)
+- **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`

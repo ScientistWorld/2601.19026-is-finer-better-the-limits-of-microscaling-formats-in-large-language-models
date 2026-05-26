@@ -22,7 +22,13 @@ def evaluate(artifact: Path) -> dict:
     narrow_key = _nearest_sigma_key(sweep, 0.01)
     sorted_sigmas = sorted(sweep.keys(), key=float)
 
-    scores = {"experiments": {"normal_mse_crossover": {"results": {}}, "scale_range_mitigation": {"results": {}}}}
+    scores = {
+        "experiments": {
+            "normal_mse_crossover": {"results": {}},
+            "ideal_distribution_robustness": {"results": {}},
+            "scale_range_mitigation": {"results": {}},
+        }
+    }
 
     for method in ["bf16_scales", "ue4m3", "ue4m3_s", "ue5m3"]:
         crossover_sigma = 0.0
@@ -47,6 +53,25 @@ def evaluate(artifact: Path) -> dict:
             "monotonicity_violations": float((mse8 > mse16) + (mse16 > mse32)),
             "inversion_present": float(mse8 > mse16),
         }
+
+    robustness = data.get("ideal_distribution_robustness", {})
+    if robustness:
+        for method in ["bf16_scales", "ue4m3", "ue5m3"]:
+            ratios = []
+            inversions = []
+            mse8_over_ue4m3 = []
+            for dist_result in robustness.values():
+                method_result = dist_result["methods"][method]
+                ue4_mse8 = float(dist_result["methods"]["ue4m3"]["mse_bs8"])
+                ratios.append(float(method_result["mse_ratio_bs8_over_bs16"]))
+                inversions.append(float(method_result["inversion_present"]))
+                mse8_over_ue4m3.append(float(method_result["mse_bs8"]) / ue4_mse8)
+            scores["experiments"]["ideal_distribution_robustness"]["results"][method] = {
+                "distributions_tested": float(len(robustness)),
+                "inversion_rate": sum(inversions) / len(inversions),
+                "mean_mse_ratio_bs8_over_bs16": sum(ratios) / len(ratios),
+                "mean_mse8_over_ue4m3": sum(mse8_over_ue4m3) / len(mse8_over_ue4m3),
+            }
 
     scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3"] = {
         "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),

@@ -13,10 +13,11 @@
 - UE5M3 reproduces the proposed mitigation: at the reference `sigma=0.02`, UE5M3 reduces UE4M3's block-size-8 MSE by `86.70%` while keeping 8 scale bits, 3 mantissa bits, and no global per-tensor scaling.
 - UE4M3-S also reduces UE4M3 MSE by `86.70%`, but it requires global per-tensor scaling, matching the paper's constraint trade-off.
 - `python validate.py --compare` passes all scoring and repository-structure checks.
+- Added an ideal-distribution robustness experiment covering Normal, Laplace, Uniform, Student-t, and centered Lognormal samples, matching the paper's Fig. 3(b) qualitative claim that the phenomenon is not unique to one synthetic distribution.
 
 ## Remaining
 
-- The reusable environment reaches `core_claim`.
+- The reusable environment reaches `core_claim_plus` after the additional-distribution CPU validation job passes.
 - Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments or the Appendix F numerical decomposition.
 
 ## Issues

@@ -7,3 +7,7 @@ Tests whether reconstruction error behaves robustly when quantizing narrow tenso
 ## scale_range_mitigation
 
 Tests whether the candidate system achieves robustness while preserving compact scale-format constraints. This experiment prevents improvements that come only from using a larger scale representation or adding a global scaling correction step.
+
+## ideal_distribution_robustness
+
+Tests whether the same robustness pattern holds across several narrow synthetic distributions rather than only on the main Normal setting. This gives future agents an additional axis of variation without changing the core task.
