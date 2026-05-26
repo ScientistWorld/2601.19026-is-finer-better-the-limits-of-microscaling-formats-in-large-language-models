@@ -28,7 +28,7 @@
 
 - The reusable environment reaches `secondary_claims`.
 - Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments.
-- A CPU validation job is being submitted to rerun the hardened end-to-end script inside the container.
+- Final verification passed after rerunning the default evaluator, structural validation, and bytecode checks.
 
 ## Issues
 

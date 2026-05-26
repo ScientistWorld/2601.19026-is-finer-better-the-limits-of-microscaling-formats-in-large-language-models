@@ -10,11 +10,11 @@ Scale representations must stay within 8 bits for the main comparison. Methods t
 
 ## Global Scaling
 
-A result claiming to improve the proposed-format target must not require dynamic global per-tensor scaling. Global scaling is tracked as a separate baseline condition because the paper’s constraint is to avoid that correction.
+A result claiming to improve the constrained target must not require dynamic global per-tensor scaling. Global scaling is tracked as a separate baseline condition because the benchmark rewards compact local representations without that correction.
 
 ## Compliance Checklist
 
 - [ ] Evaluation uses the provided Normal tensor sweep and block sizes.
 - [ ] Main scale representation uses no more than 8 bits.
-- [ ] Main proposed-format result does not require dynamic global per-tensor scaling.
+- [ ] Main constrained result does not require dynamic global per-tensor scaling.
 - [ ] `scripts/evaluate.sh` writes `scoring/scores.json` without importing from `method/`.

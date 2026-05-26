@@ -8,8 +8,8 @@ The benchmark also reports whether the block-size trend is inverted at a narrow 
 
 ## Baselines and Targets
 
-Reference baselines are a high-precision-scale quantizer and a conventional 8-bit scale quantizer. The paper reports that the conventional 8-bit scale format shows a block-size 8 versus 16 crossover around sigma `2e-2`, while high-precision scales stay monotonic. It also reports that roughly 25% of parent blocks in a representative LLM tensor have higher MSE at block size 8 than 16 under the conventional 8-bit scale format.
+Reference baselines include an unconstrained high-precision shared-scale condition and a compact 8-bit shared-scale condition. Published reference results report that a compact shared-scale format can show a block-size 8 versus 16 crossover around sigma `2e-2`, while high-precision shared scales stay monotonic. They also report that roughly 25% of parent blocks in a representative language-model tensor have higher MSE at block size 8 than 16 under the compact shared-scale condition.
 
 ## Evaluation Protocol
 
-Run `scripts/method.sh` to produce `outputs/microscaling_results.json`, then run `scripts/evaluate.sh outputs/microscaling_results.json`. The method artifact contains MSE measurements on Normal tensors over a fixed sigma sweep and block sizes 8, 16, and 32. The evaluator is independent of the method implementation and writes `scoring/scores.json`.
+A candidate method must produce an artifact at `outputs/microscaling_results.json` or pass an artifact path to `scripts/evaluate.sh`. The artifact contains MSE measurements on controlled tensors over a fixed sigma sweep and block sizes 8, 16, and 32, plus metadata for any scale-format constraints being claimed. The evaluator is independent of the candidate implementation and writes `scoring/scores.json`.

@@ -21,3 +21,9 @@
 - Audited the scaffold with parallel read-only inspections and confirmed the method/eval separation and FP4 microscaling implementation are sound.
 - Filled the missing default `scores.json` metrics declared in `reference.json`.
 - Updated `scripts/run.sh` so the next CPU job regenerates the method artifact before evaluating, avoiding reliance on a stale or gitignored `outputs/` file.
+
+### [2026-05-26 23:05] - secondary_claims
+- Final verification confirmed the claimed milestone remains justified.
+- Tightened from-scratch-facing documentation to avoid leaking solution details.
+- Made the default evaluator enumerate candidate method keys from artifacts while preserving the existing reproduced scores.
+- Re-ran `scripts/evaluate.sh`, `python validate.py --compare`, and evaluator bytecode checks successfully.
