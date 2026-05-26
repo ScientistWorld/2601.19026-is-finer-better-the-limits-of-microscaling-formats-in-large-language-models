@@ -8,17 +8,20 @@
 
 ## Results
 
-- No compute job results yet. The next submitted CPU job will run `scripts/reproduce.sh` and write `scoring/scores.json`.
-- Paper reference targets captured so far: UE4M3 block-size 8/16 crossover around sigma `2e-2`, roughly 25% inverted parent blocks in a representative LLM tensor, UE4M3 minimum nonzero scale `2^-9`, and UE5M3 minimum nonzero scale `2^-17`.
+- CPU smoke job `8cb683bd-73b` completed successfully in 20.4 seconds and ran `scripts/reproduce.sh` plus `python validate.py --compare`.
+- At `sigma=0.01`, UE4M3 scales reproduce the paper's counterintuitive block-size inversion: FP4 block size 8 has `1.627x` the MSE of block size 16, while BF16/non-quantized scales remain monotonic (`0.791x`).
+- UE5M3 reproduces the proposed mitigation: at the reference `sigma=0.02`, UE5M3 reduces UE4M3's block-size-8 MSE by `86.70%` while keeping 8 scale bits, 3 mantissa bits, and no global per-tensor scaling.
+- UE4M3-S also reduces UE4M3 MSE by `86.70%`, but it requires global per-tensor scaling, matching the paper's constraint trade-off.
+- `python validate.py --compare` passes all scoring and repository-structure checks.
 
 ## Remaining
 
-- Run the CPU reproduction job.
-- Inspect `scoring/scores.json` and decide whether the results support `core_claim` or need parameter adjustment.
-- Optionally add the numerical theoretical decomposition from Appendix F for a stronger reproduction.
+- The reusable environment reaches `core_claim`.
+- Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments or the Appendix F numerical decomposition.
 
 ## Issues
 
+- The reproduced UE4M3 inversion persists across the sampled Normal sigmas rather than crossing back at `2e-2` in this finite-sample run. The core qualitative behavior is reproduced: UE4M3 scale-range limits can make smaller FP4 blocks worse, and UE5M3 removes that failure mode without global scaling.
 - Full LLM perplexity experiments would require large model downloads and GPU inference. The current reproduction focuses on the paper's explicit synthetic MSE experiment, which directly tests the mechanism and mitigation.
 
 ## Deviations from Paper

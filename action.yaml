@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke job: install numpy, run the FP4 microscaling reproduction, evaluate scores, and validate."
+milestone: core_claim
+notes: "Core claim reproduced: FP4 microscaling with UE4M3 scales shows the finer-block MSE inversion, while UE5M3 mitigates it without global scaling. Environment validated with python validate.py --compare."
