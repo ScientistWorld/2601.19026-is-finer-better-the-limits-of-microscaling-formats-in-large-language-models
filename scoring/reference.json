@@ -5,17 +5,21 @@
       "weight": 0.4,
       "primary_metric": "inversion_present",
       "metrics": {
-        "crossover_sigma_8_vs_16": {"higher_is_better": false, "coefficient": -0.2},
-        "mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -1.0},
-        "fraction_parent_blocks_inverted": {"higher_is_better": false, "coefficient": -0.5},
-        "monotonicity_violations": {"higher_is_better": false, "coefficient": -0.5},
-        "inversion_present": {"higher_is_better": false, "coefficient": -1.0}
+        "crossover_sigma_8_vs_16": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest evaluated sigma where block size 8 has higher MSE than block size 16."},
+        "mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -1.0, "description": "Relative reconstruction error of finer blocks versus coarser blocks at the slice's primary sigma."},
+        "mse8_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.6, "description": "Absolute block-size-8 MSE relative to the non-quantized BF16-scale reference at the same sigma."},
+        "mse16_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.4, "description": "Absolute block-size-16 MSE relative to the non-quantized BF16-scale reference at the same sigma."},
+        "fraction_parent_blocks_inverted": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of parent blocks where finer block-size quantization has higher error than the coarser comparison."},
+        "monotonicity_violations": {"higher_is_better": false, "coefficient": -0.5, "description": "Count of adjacent block-size comparisons that violate the expected monotonic MSE trend."},
+        "inversion_present": {"higher_is_better": false, "coefficient": -1.0, "description": "Binary indicator that the slice's primary sigma has higher MSE at block size 8 than block size 16."}
       },
       "results": {
         "bf16_scales": {
           "type": "baseline",
           "crossover_sigma_8_vs_16": 0.0,
           "mse_ratio_bs8_over_bs16": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse16_over_bf16_scales": 1.0,
           "fraction_parent_blocks_inverted": 0.0,
           "monotonicity_violations": 0.0,
           "inversion_present": 0.0
@@ -24,6 +28,8 @@
           "type": "baseline",
           "crossover_sigma_8_vs_16": 0.02,
           "mse_ratio_bs8_over_bs16": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse16_over_bf16_scales": 1.0,
           "fraction_parent_blocks_inverted": 0.25,
           "monotonicity_violations": 1.0,
           "inversion_present": 1.0
@@ -32,6 +38,8 @@
           "type": "baseline",
           "crossover_sigma_8_vs_16": 0.0,
           "mse_ratio_bs8_over_bs16": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse16_over_bf16_scales": 1.0,
           "fraction_parent_blocks_inverted": 0.0,
           "monotonicity_violations": 0.0,
           "inversion_present": 0.0
@@ -40,6 +48,8 @@
           "type": "proposed",
           "crossover_sigma_8_vs_16": 0.0,
           "mse_ratio_bs8_over_bs16": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse16_over_bf16_scales": 1.0,
           "fraction_parent_blocks_inverted": 0.0,
           "monotonicity_violations": 0.0,
           "inversion_present": 0.0
@@ -51,10 +61,12 @@
       "weight": 0.2,
       "primary_metric": "inversion_rate",
       "metrics": {
-        "distributions_tested": {"higher_is_better": true, "coefficient": 0.2},
-        "inversion_rate": {"higher_is_better": false, "coefficient": -1.0},
-        "mean_mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -0.8},
-        "mean_mse8_over_ue4m3": {"higher_is_better": false, "coefficient": -0.8}
+        "distributions_tested": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of fixed robustness distributions scored by the slice; enforced as coverage rather than ranking signal."},
+        "inversion_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of robustness distributions where block size 8 has higher MSE than block size 16."},
+        "mean_mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -0.8, "description": "Mean finer-versus-coarser block MSE ratio across the slice's robustness distributions."},
+        "mean_mse8_over_ue4m3": {"higher_is_better": false, "coefficient": -0.6, "description": "Mean block-size-8 MSE relative to the UE4M3 baseline across robustness distributions."},
+        "mean_mse8_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.6, "description": "Mean block-size-8 MSE relative to the non-quantized BF16-scale reference across robustness distributions."},
+        "mean_mse16_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.4, "description": "Mean block-size-16 MSE relative to the non-quantized BF16-scale reference across robustness distributions."}
       },
       "results": {
         "bf16_scales": {
@@ -62,21 +74,27 @@
           "distributions_tested": 5.0,
           "inversion_rate": 0.0,
           "mean_mse_ratio_bs8_over_bs16": 1.0,
-          "mean_mse8_over_ue4m3": 1.0
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse8_over_bf16_scales": 1.0,
+          "mean_mse16_over_bf16_scales": 1.0
         },
         "ue4m3": {
           "type": "baseline",
           "distributions_tested": 5.0,
           "inversion_rate": 1.0,
           "mean_mse_ratio_bs8_over_bs16": 1.0,
-          "mean_mse8_over_ue4m3": 1.0
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse8_over_bf16_scales": 1.0,
+          "mean_mse16_over_bf16_scales": 1.0
         },
         "ue5m3": {
           "type": "proposed",
           "distributions_tested": 5.0,
           "inversion_rate": 0.0,
           "mean_mse_ratio_bs8_over_bs16": 1.0,
-          "mean_mse8_over_ue4m3": 1.0
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse8_over_bf16_scales": 1.0,
+          "mean_mse16_over_bf16_scales": 1.0
         }
       }
     },
@@ -85,11 +103,11 @@
       "weight": 0.2,
       "primary_metric": "mean_theory_to_simulation_relative_error",
       "metrics": {
-        "settings_tested": {"higher_is_better": true, "coefficient": 0.2},
-        "mean_theory_to_simulation_relative_error": {"higher_is_better": false, "coefficient": -1.0},
-        "max_zero_scale_share": {"higher_is_better": true, "coefficient": 0.3},
-        "mean_xmax_share_gap_bs8_minus_bs16": {"higher_is_better": true, "coefficient": 0.3},
-        "mean_theory_mse_ratio_bs8_over_bs16": {"higher_is_better": true, "coefficient": 0.2}
+        "settings_tested": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of fixed theory settings scored by the slice; enforced as coverage rather than ranking signal."},
+        "mean_theory_to_simulation_relative_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean relative error between the analytical MSE estimate and direct simulation."},
+        "max_zero_scale_share": {"higher_is_better": true, "coefficient": 0.3, "description": "Largest share of theoretical error attributed to all-zero scale quantization."},
+        "mean_xmax_share_gap_bs8_minus_bs16": {"higher_is_better": true, "coefficient": 0.3, "description": "Mean increase in maximum-element scale-quantization contribution for block size 8 versus 16."},
+        "mean_theory_mse_ratio_bs8_over_bs16": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean theoretical MSE ratio showing whether the analytical model predicts the inversion trend."}
       },
       "results": {
         "ue4m3_theory": {
@@ -107,10 +125,10 @@
       "weight": 0.2,
       "primary_metric": "min_nonzero_scale",
       "metrics": {
-        "min_nonzero_scale": {"higher_is_better": false, "coefficient": -1.0},
-        "scale_bits": {"higher_is_better": false, "coefficient": -0.2},
-        "scale_mantissa_bits": {"higher_is_better": false, "coefficient": -0.2},
-        "requires_global_scale": {"higher_is_better": false, "coefficient": -0.5}
+        "min_nonzero_scale": {"higher_is_better": false, "coefficient": -1.0, "description": "Smallest positive representable scale value; lower values reduce narrow-distribution underflow."},
+        "scale_bits": {"higher_is_better": false, "coefficient": -0.2, "description": "Total scale storage width, penalizing mitigations that use larger scale formats."},
+        "scale_mantissa_bits": {"higher_is_better": false, "coefficient": -0.2, "description": "Scale mantissa precision, used as a machine-independent proxy for multiplier cost."},
+        "requires_global_scale": {"higher_is_better": false, "coefficient": -0.5, "description": "Indicator that the method depends on an additional global per-tensor scaling correction."}
       },
       "results": {
         "ue4m3": {

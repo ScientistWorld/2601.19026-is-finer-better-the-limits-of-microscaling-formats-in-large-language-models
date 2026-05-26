@@ -18,6 +18,18 @@ NORMAL_SIGMAS = (0.005, 0.015, 0.03)
 PRIMARY_NORMAL_SIGMA = 0.015
 ROBUSTNESS_DISTRIBUTIONS = ("uniform", "student_t_df3")
 THEORY_SIGMAS = (0.005, 0.02)
+KNOWN_SCALE_FORMATS = {
+    "ue4m3": {
+        "scale_bits": 8.0,
+        "scale_mantissa_bits": 3.0,
+        "requires_global_scale": 0.0,
+    },
+    "ue5m3": {
+        "scale_bits": 8.0,
+        "scale_mantissa_bits": 3.0,
+        "requires_global_scale": 0.0,
+    },
+}
 
 
 def _nearest_key(mapping: dict, value: float) -> str:
@@ -37,6 +49,12 @@ def _mean(values: list[float]) -> float:
     if not values:
         raise ValueError("cannot average an empty list")
     return sum(values) / len(values)
+
+
+def _ratio(value: float, reference: float, label: str) -> float:
+    if reference <= 0.0:
+        raise ValueError(f"nonpositive reference value for {label}: {reference}")
+    return value / reference
 
 
 def _normal_methods(sweep: dict, keys: list[str]) -> list[str]:
@@ -68,10 +86,17 @@ def _score_normal(data: dict) -> dict:
         mse8 = float(primary["8"]["mse"])
         mse16 = float(primary["16"]["mse"])
         mse32 = float(primary["32"]["mse"])
+        bf16 = sweep[primary_key].get("bf16_scales")
+        if bf16 is None:
+            raise KeyError(f"normal_sweep[{primary_key!r}] lacks bf16_scales reference")
+        bf16_mse8 = float(bf16["8"]["mse"])
+        bf16_mse16 = float(bf16["16"]["mse"])
         inversion = data["per_block_inversion"][method]
         results[method] = {
             "crossover_sigma_8_vs_16": max(inverted_sigmas) if inverted_sigmas else 0.0,
             "mse_ratio_bs8_over_bs16": mse8 / mse16,
+            "mse8_over_bf16_scales": _ratio(mse8, bf16_mse8, f"{method} bs8"),
+            "mse16_over_bf16_scales": _ratio(mse16, bf16_mse16, f"{method} bs16"),
             "fraction_parent_blocks_inverted": float(inversion["fraction_bs8_worse_than_bs16"]),
             "monotonicity_violations": float((mse8 > mse16) + (mse16 > mse32)),
             "inversion_present": float(mse8 > mse16),
@@ -98,20 +123,35 @@ def _score_robustness(data: dict) -> dict:
         ratios: list[float] = []
         inversions: list[float] = []
         mse8_over_ue4m3: list[float] = []
+        mse8_over_bf16_scales: list[float] = []
+        mse16_over_bf16_scales: list[float] = []
         for name in selected:
             dist_result = robustness[name]
             if method not in dist_result["methods"]:
                 raise KeyError(f"robustness distribution {name!r} lacks method {method!r}")
             method_result = dist_result["methods"][method]
             ue4_mse8 = float(dist_result["methods"]["ue4m3"]["mse_bs8"])
+            bf16_reference = dist_result["methods"].get("bf16_scales")
+            if bf16_reference is None:
+                raise KeyError(f"robustness distribution {name!r} lacks bf16_scales reference")
+            bf16_mse8 = float(bf16_reference["mse_bs8"])
+            bf16_mse16 = float(bf16_reference["mse_bs16"])
             ratios.append(float(method_result["mse_ratio_bs8_over_bs16"]))
             inversions.append(float(method_result["inversion_present"]))
             mse8_over_ue4m3.append(float(method_result["mse_bs8"]) / ue4_mse8)
+            mse8_over_bf16_scales.append(
+                _ratio(float(method_result["mse_bs8"]), bf16_mse8, f"{method} {name} bs8")
+            )
+            mse16_over_bf16_scales.append(
+                _ratio(float(method_result["mse_bs16"]), bf16_mse16, f"{method} {name} bs16")
+            )
         results[method] = {
             "distributions_tested": float(len(selected)),
             "inversion_rate": _mean(inversions),
             "mean_mse_ratio_bs8_over_bs16": _mean(ratios),
             "mean_mse8_over_ue4m3": _mean(mse8_over_ue4m3),
+            "mean_mse8_over_bf16_scales": _mean(mse8_over_bf16_scales),
+            "mean_mse16_over_bf16_scales": _mean(mse16_over_bf16_scales),
         }
     return results
 
@@ -152,9 +192,10 @@ def _score_theory(data: dict) -> dict:
 def _score_scale_range(data: dict) -> dict:
     metadata = data["metadata"]
     min_nonzero = metadata["scale_min_nonzero"]
+    scale_formats = metadata.get("scale_formats", {})
     normal_methods = _normal_methods(data["normal_sweep"], list(data["normal_sweep"].keys()))
 
-    methods = set(min_nonzero)
+    methods = set(min_nonzero) | set(scale_formats)
     for method in normal_methods:
         if method.endswith("_s") and method[:-2] in min_nonzero:
             methods.add(method)
@@ -162,11 +203,52 @@ def _score_scale_range(data: dict) -> dict:
     results: dict = {}
     for method in sorted(methods):
         base = method[:-2] if method.endswith("_s") else method
+        format_info = scale_formats.get(base, {})
+        known_info = KNOWN_SCALE_FORMATS.get(base)
+        if known_info is None and not format_info:
+            raise KeyError(
+                f"metadata.scale_formats must describe unknown scale format {base!r}"
+            )
+
+        if base in min_nonzero:
+            min_scale = float(min_nonzero[base])
+        elif "min_nonzero_scale" in format_info:
+            min_scale = float(format_info["min_nonzero_scale"])
+        else:
+            raise KeyError(f"metadata lacks min_nonzero_scale for {base!r}")
+
+        if "scale_bits" in format_info:
+            scale_bits = float(format_info["scale_bits"])
+        elif known_info is not None:
+            scale_bits = known_info["scale_bits"]
+        else:
+            raise KeyError(f"metadata.scale_formats[{base!r}] lacks scale_bits")
+
+        fallback_mantissa = (
+            known_info["scale_mantissa_bits"] if known_info is not None else None
+        )
+        mantissa_value = format_info.get(
+            "scale_mantissa_bits",
+            format_info.get("mantissa_bits", fallback_mantissa),
+        )
+        if mantissa_value is None:
+            raise KeyError(f"metadata.scale_formats[{base!r}] lacks scale_mantissa_bits")
+        scale_mantissa_bits = float(mantissa_value)
+        default_global_scale = known_info["requires_global_scale"] if known_info else 0.0
+        requires_global_scale = float(
+            format_info.get(
+                "requires_global_scale",
+                format_info.get("per_tensor_scale", default_global_scale),
+            )
+        )
+        if method.endswith("_s"):
+            requires_global_scale = 1.0
+
         results[method] = {
-            "min_nonzero_scale": float(min_nonzero[base]),
-            "scale_bits": 8.0,
-            "scale_mantissa_bits": 3.0,
-            "requires_global_scale": float(method.endswith("_s")),
+            "min_nonzero_scale": min_scale,
+            "scale_bits": scale_bits,
+            "scale_mantissa_bits": scale_mantissa_bits,
+            "requires_global_scale": requires_global_scale,
         }
     return results
 
