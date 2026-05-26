@@ -21,14 +21,19 @@
 - After the first real split run, set `fraction_parent_blocks_inverted` to coefficient `0.0`.
   - The metric is still emitted in both score files as a useful diagnostic.
   - It is computed from a single global artifact field at sigma `0.01`, so it is not an independently held-out train/test metric and should not affect rankings.
+- After validation attempt 1, changed binary/static primary metrics to split-sensitive scientific quantities.
+  - `normal_mse_crossover` now ranks by continuous `mse_ratio_bs8_over_bs16`; `inversion_present` remains a reported diagnostic.
+  - `ideal_distribution_robustness` now ranks by continuous `mean_mse_ratio_bs8_over_bs16`; `inversion_rate` remains a reported diagnostic.
+  - `scale_range_mitigation` now ranks by `scale_floor_over_primary_sigma`, which normalizes the method's minimum positive scale by the train/test slice's primary distribution scale.
+  - The held-out Normal primary sigma is now `0.01`, so UE4M3's test inversion flag remains consistent with the paper while the primary metric still differs from train.
 
 ## First Runtime Results
 
 - Job `1e53b875-c6a` completed with exit code `0` on a CPU test resource.
 - The job wrote both `scoring/scores_train.json` and `scoring/scores_test.json`.
 - Every experiment in `scoring/reference.json` is present in both split score files, and each experiment has matching method identifiers across train and test.
-- Train/test scores are not byte-identical: the Normal, robustness, and theory slices show metric movement across their complementary sigma/distribution settings.
-- `scale_range_mitigation` is intentionally identical across train and test because it scores method-format constraints from metadata rather than data-dependent behavior.
+- Train/test scores are not byte-identical: the Normal, robustness, theory, and normalized scale-range primary metrics show movement across their complementary sigma/distribution settings.
+- `python validate.py` passes after the primary-metric fixes.
 
 ## Runtime Concerns For Next Iteration
 

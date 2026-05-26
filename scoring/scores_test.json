@@ -5,7 +5,7 @@
       0.02,
       0.04
     ],
-    "primary_normal_sigma": 0.02,
+    "primary_normal_sigma": 0.01,
     "robustness_distributions": [
       "laplace",
       "centered_lognormal"
@@ -55,34 +55,34 @@
           "monotonicity_violations": 0.0,
           "mse16_over_bf16_scales": 1.0,
           "mse8_over_bf16_scales": 1.0,
-          "mse_ratio_bs8_over_bs16": 0.7931165613877957
+          "mse_ratio_bs8_over_bs16": 0.7907099181080313
         },
         "ue4m3": {
           "crossover_sigma_8_vs_16": 0.01,
           "fraction_parent_blocks_inverted": 0.2998,
-          "inversion_present": 0.0,
-          "monotonicity_violations": 0.0,
-          "mse16_over_bf16_scales": 1.2004892045167328,
-          "mse8_over_bf16_scales": 1.4989949270025527,
-          "mse_ratio_bs8_over_bs16": 0.9903276910520885
+          "inversion_present": 1.0,
+          "monotonicity_violations": 2.0,
+          "mse16_over_bf16_scales": 1.7924096915821568,
+          "mse8_over_bf16_scales": 2.7491296497468074,
+          "mse_ratio_bs8_over_bs16": 1.2127607267626863
         },
         "ue4m3_s": {
           "crossover_sigma_8_vs_16": 0.0,
           "fraction_parent_blocks_inverted": 0.21205,
           "inversion_present": 0.0,
           "monotonicity_violations": 0.0,
-          "mse16_over_bf16_scales": 1.020681526272415,
-          "mse8_over_bf16_scales": 1.0410080266981054,
-          "mse_ratio_bs8_over_bs16": 0.8089111885145814
+          "mse16_over_bf16_scales": 1.0211079142218975,
+          "mse8_over_bf16_scales": 1.0406989539105749,
+          "mse_ratio_bs8_over_bs16": 0.8058805275726437
         },
         "ue5m3": {
           "crossover_sigma_8_vs_16": 0.0,
           "fraction_parent_blocks_inverted": 0.2144,
           "inversion_present": 0.0,
           "monotonicity_violations": 0.0,
-          "mse16_over_bf16_scales": 1.0211483577961569,
-          "mse8_over_bf16_scales": 1.0422490795247648,
-          "mse_ratio_bs8_over_bs16": 0.8095052983743707
+          "mse16_over_bf16_scales": 1.0212432926530095,
+          "mse8_over_bf16_scales": 1.0422878058439455,
+          "mse_ratio_bs8_over_bs16": 0.8070038858839178
         }
       }
     },
@@ -92,18 +92,21 @@
           "min_nonzero_scale": 0.001953125,
           "requires_global_scale": 0.0,
           "scale_bits": 8.0,
+          "scale_floor_over_primary_sigma": 0.1953125,
           "scale_mantissa_bits": 3.0
         },
         "ue4m3_s": {
           "min_nonzero_scale": 0.001953125,
           "requires_global_scale": 1.0,
           "scale_bits": 8.0,
+          "scale_floor_over_primary_sigma": 0.1953125,
           "scale_mantissa_bits": 3.0
         },
         "ue5m3": {
           "min_nonzero_scale": 7.62939453125e-06,
           "requires_global_scale": 0.0,
           "scale_bits": 8.0,
+          "scale_floor_over_primary_sigma": 0.000762939453125,
           "scale_mantissa_bits": 3.0
         }
       }

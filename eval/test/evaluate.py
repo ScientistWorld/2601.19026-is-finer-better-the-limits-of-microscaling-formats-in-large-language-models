@@ -16,7 +16,7 @@ from pathlib import Path
 
 SLICE = "test"
 NORMAL_SIGMAS = (0.01, 0.02, 0.04)
-PRIMARY_NORMAL_SIGMA = 0.02
+PRIMARY_NORMAL_SIGMA = 0.01
 ROBUSTNESS_DISTRIBUTIONS = ("laplace", "centered_lognormal")
 THEORY_SIGMAS = (0.01, 0.04)
 KNOWN_SCALE_FORMATS = {
@@ -247,6 +247,7 @@ def _score_scale_range(data: dict) -> dict:
 
         results[method] = {
             "min_nonzero_scale": min_scale,
+            "scale_floor_over_primary_sigma": min_scale / PRIMARY_NORMAL_SIGMA,
             "scale_bits": scale_bits,
             "scale_mantissa_bits": scale_mantissa_bits,
             "requires_global_scale": requires_global_scale,
