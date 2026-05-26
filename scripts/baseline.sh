@@ -17,5 +17,22 @@ set -e
 
 cd /home/user
 
-python method/run_experiments.py --output outputs/microscaling_results.json "$@"
-bash scripts/evaluate.sh outputs/microscaling_results.json
+ARTIFACT="outputs/microscaling_results.json"
+ARGS=("$@")
+for ((i = 0; i < ${#ARGS[@]}; i++)); do
+    case "${ARGS[$i]}" in
+        --output)
+            if (( i + 1 >= ${#ARGS[@]} )); then
+                echo "error: --output requires a path" >&2
+                exit 2
+            fi
+            ARTIFACT="${ARGS[$((i + 1))]}"
+            ;;
+        --output=*)
+            ARTIFACT="${ARGS[$i]#--output=}"
+            ;;
+    esac
+done
+
+python baseline/run_baseline.py --output "$ARTIFACT" "$@"
+bash scripts/evaluate.sh "$ARTIFACT"

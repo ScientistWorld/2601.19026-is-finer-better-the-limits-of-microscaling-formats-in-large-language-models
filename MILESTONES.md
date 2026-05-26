@@ -27,3 +27,8 @@
 - Tightened from-scratch-facing documentation to avoid leaking solution details.
 - Made the default evaluator enumerate candidate method keys from artifacts while preserving the existing reproduced scores.
 - Re-ran `scripts/evaluate.sh`, `python validate.py --compare`, and evaluator bytecode checks successfully.
+
+### [2026-05-26 23:09] - secondary_claims
+- Launched read-only paper and codebase sub-agents to re-audit the reproduction against the paper's algorithmic requirements.
+- Fixed `scripts/method.sh` and `scripts/baseline.sh` so custom `--output` artifacts are evaluated instead of silently falling back to the default artifact.
+- Added a cheap custom-output smoke run to `scripts/run.sh`; a fresh CPU validation job is being submitted to verify the updated wrappers inside the container.

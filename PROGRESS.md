@@ -23,17 +23,20 @@
 - The analytical decomposition experiment tested eight UE4M3 Normal settings. Mean theory-to-simulation relative error is `2.99%`, and the zero-scale term can explain up to `73.24%` of MSE in the narrow-distribution regime.
 - The default evaluator now reports all metrics declared in `reference.json`, including BF16-relative MSE ratios and `scale_floor_over_primary_sigma`.
 - `scripts/run.sh` has been hardened to run `scripts/download.sh`, method sanity checks, a fresh method artifact generation, full evaluation, train/test split evaluation, and `python validate.py --compare`.
+- A follow-up audit found and fixed a wrapper bug where `scripts/method.sh` and `scripts/baseline.sh` ignored custom `--output` paths during evaluation. `scripts/run.sh` now includes a custom-output smoke run before regenerating the full default artifact.
 
 ## Remaining
 
 - The reusable environment reaches `secondary_claims`.
 - Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments.
 - Final verification passed after rerunning the default evaluator, structural validation, and bytecode checks.
+- The next submitted CPU validation job should confirm the updated custom-output wrapper path in the container.
 
 ## Issues
 
 - The stale-score issue from the audit is fixed. `scoring/scores.json` now comes from job `375ed498-341`, which reran the corrected method and evaluator in the container.
 - A second audit found that `scripts/run.sh` was only evaluating an existing artifact. This has been fixed so the next job regenerates `outputs/microscaling_results.json` before scoring.
+- A third audit found that custom-output method and baseline runs wrote one artifact but evaluated another. The shell wrappers now parse `--output`/`--output=...` and pass the resolved artifact path to `scripts/evaluate.sh`.
 - The reproduced UE4M3 inversion persists across the sampled Normal sigmas rather than crossing back at `2e-2` in this finite-sample run. The core qualitative behavior is reproduced: UE4M3 scale-range limits can make smaller FP4 blocks worse, and UE5M3 removes that failure mode without global scaling.
 - Full LLM perplexity experiments would require large model downloads and GPU inference. The current reproduction focuses on the paper's explicit synthetic MSE experiment, which directly tests the mechanism and mitigation.
 
