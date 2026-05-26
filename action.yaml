@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Improvements: added BF16-relative quality metrics, tightened scale-format metadata scoring, completed metric descriptions. Notes: see DESIGN_NOTES.md."
+notes: "Run CPU train/test split evaluators against outputs/microscaling_results.json and populate scores_train/test."
