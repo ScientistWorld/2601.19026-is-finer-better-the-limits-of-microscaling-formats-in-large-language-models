@@ -5,20 +5,20 @@
         "bf16_scales": {
           "distributions_tested": 5.0,
           "inversion_rate": 0.0,
-          "mean_mse8_over_ue4m3": 0.015008492214237001,
+          "mean_mse8_over_ue4m3": 0.3308803284527321,
           "mean_mse_ratio_bs8_over_bs16": 0.7414802570532059
         },
         "ue4m3": {
           "distributions_tested": 5.0,
-          "inversion_rate": 0.8,
+          "inversion_rate": 1.0,
           "mean_mse8_over_ue4m3": 1.0,
-          "mean_mse_ratio_bs8_over_bs16": 1.4238886410754037
+          "mean_mse_ratio_bs8_over_bs16": 1.1084188482566772
         },
         "ue5m3": {
           "distributions_tested": 5.0,
           "inversion_rate": 0.0,
-          "mean_mse8_over_ue4m3": 0.02471511264560732,
-          "mean_mse_ratio_bs8_over_bs16": 0.9206299652331709
+          "mean_mse8_over_ue4m3": 0.3518462615902975,
+          "mean_mse_ratio_bs8_over_bs16": 0.7592671247284111
         }
       }
     },
@@ -32,25 +32,25 @@
           "mse_ratio_bs8_over_bs16": 0.7907099181080313
         },
         "ue4m3": {
-          "crossover_sigma_8_vs_16": 0.0,
-          "fraction_parent_blocks_inverted": 0.51965,
+          "crossover_sigma_8_vs_16": 0.015,
+          "fraction_parent_blocks_inverted": 0.2998,
           "inversion_present": 1.0,
           "monotonicity_violations": 2.0,
-          "mse_ratio_bs8_over_bs16": 1.6268089077004342
+          "mse_ratio_bs8_over_bs16": 1.2127607267626863
         },
         "ue4m3_s": {
           "crossover_sigma_8_vs_16": 0.0,
-          "fraction_parent_blocks_inverted": 0.3722,
+          "fraction_parent_blocks_inverted": 0.21205,
           "inversion_present": 0.0,
           "monotonicity_violations": 0.0,
-          "mse_ratio_bs8_over_bs16": 0.9466116184279492
+          "mse_ratio_bs8_over_bs16": 0.8058805275726437
         },
         "ue5m3": {
           "crossover_sigma_8_vs_16": 0.0,
-          "fraction_parent_blocks_inverted": 0.36835,
+          "fraction_parent_blocks_inverted": 0.2144,
           "inversion_present": 0.0,
           "monotonicity_violations": 0.0,
-          "mse_ratio_bs8_over_bs16": 0.9404851248164642
+          "mse_ratio_bs8_over_bs16": 0.8070038858839178
         }
       }
     },
@@ -73,6 +73,17 @@
           "requires_global_scale": 0.0,
           "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0
+        }
+      }
+    },
+    "theory_decomposition_alignment": {
+      "results": {
+        "ue4m3_theory": {
+          "max_zero_scale_share": 0.7324184314159764,
+          "mean_theory_mse_ratio_bs8_over_bs16": 1.4787672497296156,
+          "mean_theory_to_simulation_relative_error": 0.029947761323813896,
+          "mean_xmax_share_gap_bs8_minus_bs16": 0.07279050816942985,
+          "settings_tested": 8.0
         }
       }
     }
