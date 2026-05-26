@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: secondary_claims
-notes: "CPU validation job for custom-output wrapper fix; run.sh now smoke-tests a non-default artifact before regenerating full scores."
+notes: "Final verification passed; workspace is ready as a secondary_claims gym for the reproduced synthetic/theory subset."

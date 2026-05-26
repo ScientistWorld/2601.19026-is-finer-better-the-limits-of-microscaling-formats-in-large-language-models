@@ -32,3 +32,8 @@
 - Launched read-only paper and codebase sub-agents to re-audit the reproduction against the paper's algorithmic requirements.
 - Fixed `scripts/method.sh` and `scripts/baseline.sh` so custom `--output` artifacts are evaluated instead of silently falling back to the default artifact.
 - Added a cheap custom-output smoke run to `scripts/run.sh`; a fresh CPU validation job is being submitted to verify the updated wrappers inside the container.
+
+### [2026-05-26 23:12] - secondary_claims
+- Final verifier confirmed `python validate.py --compare` passes for reference, reproduced, train, and test score files.
+- Confirmed the public problem/evaluation files remain method-agnostic, and `eval/` reads method-produced artifacts without importing solution code.
+- Cleaned generated Python cache directories and recorded the final verification judgment.
