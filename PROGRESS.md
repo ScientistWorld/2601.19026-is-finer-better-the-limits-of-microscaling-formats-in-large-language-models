@@ -21,15 +21,19 @@
 - Corrected reproduced scores now show UE4M3 inversion on the Normal sweep (`mse_ratio_bs8_over_bs16=1.213`, `inversion_present=1.0`), while BF16 scales (`0.791`), UE4M3-S (`0.806`), and UE5M3 (`0.807`) remain monotonic on the same reference setting.
 - Across five ideal distributions, UE4M3 inverts in all tested cases (`inversion_rate=1.0`, mean ratio `1.108`), while UE5M3 avoids inversion (`inversion_rate=0.0`) and averages `35.18%` of UE4M3 block-size-8 MSE.
 - The analytical decomposition experiment tested eight UE4M3 Normal settings. Mean theory-to-simulation relative error is `2.99%`, and the zero-scale term can explain up to `73.24%` of MSE in the narrow-distribution regime.
+- The default evaluator now reports all metrics declared in `reference.json`, including BF16-relative MSE ratios and `scale_floor_over_primary_sigma`.
+- `scripts/run.sh` has been hardened to run `scripts/download.sh`, method sanity checks, a fresh method artifact generation, full evaluation, train/test split evaluation, and `python validate.py --compare`.
 
 ## Remaining
 
 - The reusable environment reaches `secondary_claims`.
 - Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments.
+- A CPU validation job is being submitted to rerun the hardened end-to-end script inside the container.
 
 ## Issues
 
 - The stale-score issue from the audit is fixed. `scoring/scores.json` now comes from job `375ed498-341`, which reran the corrected method and evaluator in the container.
+- A second audit found that `scripts/run.sh` was only evaluating an existing artifact. This has been fixed so the next job regenerates `outputs/microscaling_results.json` before scoring.
 - The reproduced UE4M3 inversion persists across the sampled Normal sigmas rather than crossing back at `2e-2` in this finite-sample run. The core qualitative behavior is reproduced: UE4M3 scale-range limits can make smaller FP4 blocks worse, and UE5M3 removes that failure mode without global scaling.
 - Full LLM perplexity experiments would require large model downloads and GPU inference. The current reproduction focuses on the paper's explicit synthetic MSE experiment, which directly tests the mechanism and mitigation.
 

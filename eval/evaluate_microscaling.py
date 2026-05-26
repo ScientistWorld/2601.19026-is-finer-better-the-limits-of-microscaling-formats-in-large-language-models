@@ -43,10 +43,15 @@ def evaluate(artifact: Path) -> dict:
         mse8 = float(by_bs["8"]["mse"])
         mse16 = float(by_bs["16"]["mse"])
         mse32 = float(by_bs["32"]["mse"])
+        bf16 = sweep[narrow_key]["bf16_scales"]
+        bf16_mse8 = float(bf16["8"]["mse"])
+        bf16_mse16 = float(bf16["16"]["mse"])
         inv = data["per_block_inversion"][method]
         scores["experiments"]["normal_mse_crossover"]["results"][method] = {
             "crossover_sigma_8_vs_16": crossover_sigma,
             "mse_ratio_bs8_over_bs16": mse8 / mse16,
+            "mse8_over_bf16_scales": mse8 / bf16_mse8,
+            "mse16_over_bf16_scales": mse16 / bf16_mse16,
             "fraction_parent_blocks_inverted": float(inv["fraction_bs8_worse_than_bs16"]),
             "monotonicity_violations": float((mse8 > mse16) + (mse16 > mse32)),
             "inversion_present": float(mse8 > mse16),
@@ -58,17 +63,26 @@ def evaluate(artifact: Path) -> dict:
             ratios = []
             inversions = []
             mse8_over_ue4m3 = []
+            mse8_over_bf16_scales = []
+            mse16_over_bf16_scales = []
             for dist_result in robustness.values():
                 method_result = dist_result["methods"][method]
                 ue4_mse8 = float(dist_result["methods"]["ue4m3"]["mse_bs8"])
+                bf16_result = dist_result["methods"]["bf16_scales"]
+                bf16_mse8 = float(bf16_result["mse_bs8"])
+                bf16_mse16 = float(bf16_result["mse_bs16"])
                 ratios.append(float(method_result["mse_ratio_bs8_over_bs16"]))
                 inversions.append(float(method_result["inversion_present"]))
                 mse8_over_ue4m3.append(float(method_result["mse_bs8"]) / ue4_mse8)
+                mse8_over_bf16_scales.append(float(method_result["mse_bs8"]) / bf16_mse8)
+                mse16_over_bf16_scales.append(float(method_result["mse_bs16"]) / bf16_mse16)
             scores["experiments"]["ideal_distribution_robustness"]["results"][method] = {
                 "distributions_tested": float(len(robustness)),
                 "inversion_rate": sum(inversions) / len(inversions),
                 "mean_mse_ratio_bs8_over_bs16": sum(ratios) / len(ratios),
                 "mean_mse8_over_ue4m3": sum(mse8_over_ue4m3) / len(mse8_over_ue4m3),
+                "mean_mse8_over_bf16_scales": sum(mse8_over_bf16_scales) / len(mse8_over_bf16_scales),
+                "mean_mse16_over_bf16_scales": sum(mse16_over_bf16_scales) / len(mse16_over_bf16_scales),
             }
 
     theory = data.get("theory_decomposition", {})
@@ -94,20 +108,26 @@ def evaluate(artifact: Path) -> dict:
             "mean_theory_mse_ratio_bs8_over_bs16": sum(total_ratios) / len(total_ratios),
         }
 
+    primary_sigma = float(narrow_key)
+    ue4m3_min_scale = float(data["metadata"]["scale_min_nonzero"]["ue4m3"])
+    ue5m3_min_scale = float(data["metadata"]["scale_min_nonzero"]["ue5m3"])
     scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3"] = {
-        "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),
+        "min_nonzero_scale": ue4m3_min_scale,
+        "scale_floor_over_primary_sigma": ue4m3_min_scale / primary_sigma,
         "scale_bits": 8.0,
         "scale_mantissa_bits": 3.0,
         "requires_global_scale": 0.0,
     }
     scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3_s"] = {
-        "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),
+        "min_nonzero_scale": ue4m3_min_scale,
+        "scale_floor_over_primary_sigma": ue4m3_min_scale / primary_sigma,
         "scale_bits": 8.0,
         "scale_mantissa_bits": 3.0,
         "requires_global_scale": 1.0,
     }
     scores["experiments"]["scale_range_mitigation"]["results"]["ue5m3"] = {
-        "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue5m3"]),
+        "min_nonzero_scale": ue5m3_min_scale,
+        "scale_floor_over_primary_sigma": ue5m3_min_scale / primary_sigma,
         "scale_bits": 8.0,
         "scale_mantissa_bits": 3.0,
         "requires_global_scale": 0.0,

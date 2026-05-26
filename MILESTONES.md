@@ -16,3 +16,8 @@
 - CPU validation job `375ed498-341` completed successfully and regenerated scores from the corrected scale rounding implementation.
 - Restored `core_claim_plus`: UE4M3 shows the paper's finer-block inversion on Normal tensors, while BF16 scales, UE4M3-S, and UE5M3 avoid it.
 - Reached `secondary_claims`: the robustness experiment covers five ideal distributions, and the analytical decomposition aligns with simulation within `3.0%` mean relative error across eight Normal settings.
+
+### [2026-05-26 23:01] - secondary_claims
+- Audited the scaffold with parallel read-only inspections and confirmed the method/eval separation and FP4 microscaling implementation are sound.
+- Filled the missing default `scores.json` metrics declared in `reference.json`.
+- Updated `scripts/run.sh` so the next CPU job regenerates the method artifact before evaluating, avoiding reliance on a stale or gitignored `outputs/` file.

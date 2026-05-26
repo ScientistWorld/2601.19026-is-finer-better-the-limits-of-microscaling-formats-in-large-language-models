@@ -10,6 +10,7 @@ Tests whether a candidate quantization system avoids the narrow-distribution blo
 ## Constraint: scale_range_mitigation
 
 Tests whether the improvement is achieved within the compact scale-format constraints emphasized by the paper, rather than by using a larger or more expensive scale representation.
+- **Metric**: `scale_floor_over_primary_sigma` (lower is better)
 - **Metric**: `scale_bits` (lower is better)
 - **Metric**: `scale_mantissa_bits` (lower is better)
 - **Metric**: `requires_global_scale` (lower is better)
