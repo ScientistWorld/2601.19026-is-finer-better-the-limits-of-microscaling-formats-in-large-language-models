@@ -17,15 +17,19 @@
 - `python validate.py --compare` passes all scoring and repository-structure checks.
 - Added an ideal-distribution robustness experiment covering Normal, Laplace, Uniform, Student-t, and centered Lognormal samples, matching the paper's Fig. 3(b) qualitative claim that the phenomenon is not unique to one synthetic distribution.
 - CPU validation job `75fdbc5a-74b` completed successfully after regenerating the expanded method artifact and scores. In the added robustness experiment, UE4M3 inverted on `4/5` distributions (`inversion_rate=0.8`, mean block-8/block-16 MSE ratio `1.424`), while UE5M3 inverted on `0/5` distributions (`inversion_rate=0.0`, mean ratio `0.921`) and used only `2.47%` of UE4M3's block-8 MSE on average.
+- CPU validation job `375ed498-341` completed successfully after the scale-rounding fix and Appendix F-style decomposition were added. `python validate.py --compare` passes.
+- Corrected reproduced scores now show UE4M3 inversion on the Normal sweep (`mse_ratio_bs8_over_bs16=1.213`, `inversion_present=1.0`), while BF16 scales (`0.791`), UE4M3-S (`0.806`), and UE5M3 (`0.807`) remain monotonic on the same reference setting.
+- Across five ideal distributions, UE4M3 inverts in all tested cases (`inversion_rate=1.0`, mean ratio `1.108`), while UE5M3 avoids inversion (`inversion_rate=0.0`) and averages `35.18%` of UE4M3 block-size-8 MSE.
+- The analytical decomposition experiment tested eight UE4M3 Normal settings. Mean theory-to-simulation relative error is `2.99%`, and the zero-scale term can explain up to `73.24%` of MSE in the narrow-distribution regime.
 
 ## Remaining
 
-- The reusable environment reaches `core_claim_plus`.
-- Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments or the Appendix F numerical decomposition.
+- The reusable environment reaches `secondary_claims`.
+- Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments.
 
 ## Issues
 
-- Current `scoring/scores.json` was generated before the scale-rounding correction. Audit confirmed this is the only blocking issue for restoring `core_claim_plus`, and a CPU validation job is being resubmitted to regenerate the artifact and scores in the container.
+- The stale-score issue from the audit is fixed. `scoring/scores.json` now comes from job `375ed498-341`, which reran the corrected method and evaluator in the container.
 - The reproduced UE4M3 inversion persists across the sampled Normal sigmas rather than crossing back at `2e-2` in this finite-sample run. The core qualitative behavior is reproduced: UE4M3 scale-range limits can make smaller FP4 blocks worse, and UE5M3 removes that failure mode without global scaling.
 - Full LLM perplexity experiments would require large model downloads and GPU inference. The current reproduction focuses on the paper's explicit synthetic MSE experiment, which directly tests the mechanism and mitigation.
 

@@ -1,9 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: none
-milestone: core_claim
-notes: "CPU validation after audit: regenerate outputs and scores from the corrected FP8 scale rounding implementation and added analytical decomposition score."
+action: done
+milestone: secondary_claims
+notes: "Corrected microscaling reproduction validated in job 375ed498-341: core inversion, mitigation constraints, robustness, and analytical decomposition are all scored."

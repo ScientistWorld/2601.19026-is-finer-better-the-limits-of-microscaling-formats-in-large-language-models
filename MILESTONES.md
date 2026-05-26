@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -11,3 +11,8 @@
 ### [2026-05-26 22:36] - core_claim
 - Audited the workspace from the reset milestone and confirmed the implementation contains the paper's actual FP4 microscaling computation rather than a surrogate model.
 - Scores are stale after the quantizer correction, so a CPU validation job is being resubmitted before restoring `core_claim_plus`.
+
+### [2026-05-26 22:39] - secondary_claims
+- CPU validation job `375ed498-341` completed successfully and regenerated scores from the corrected scale rounding implementation.
+- Restored `core_claim_plus`: UE4M3 shows the paper's finer-block inversion on Normal tensors, while BF16 scales, UE4M3-S, and UE5M3 avoid it.
+- Reached `secondary_claims`: the robustness experiment covers five ideal distributions, and the analytical decomposition aligns with simulation within `3.0%` mean relative error across eight Normal settings.
