@@ -14,10 +14,11 @@
 - UE4M3-S also reduces UE4M3 MSE by `86.70%`, but it requires global per-tensor scaling, matching the paper's constraint trade-off.
 - `python validate.py --compare` passes all scoring and repository-structure checks.
 - Added an ideal-distribution robustness experiment covering Normal, Laplace, Uniform, Student-t, and centered Lognormal samples, matching the paper's Fig. 3(b) qualitative claim that the phenomenon is not unique to one synthetic distribution.
+- CPU validation job `75fdbc5a-74b` completed successfully after regenerating the expanded method artifact and scores. In the added robustness experiment, UE4M3 inverted on `4/5` distributions (`inversion_rate=0.8`, mean block-8/block-16 MSE ratio `1.424`), while UE5M3 inverted on `0/5` distributions (`inversion_rate=0.0`, mean ratio `0.921`) and used only `2.47%` of UE4M3's block-8 MSE on average.
 
 ## Remaining
 
-- The reusable environment reaches `core_claim_plus` after the additional-distribution CPU validation job passes.
+- The reusable environment reaches `core_claim_plus`.
 - Higher milestones would require adding more of the paper's LLM perplexity/accuracy experiments or the Appendix F numerical decomposition.
 
 ## Issues
