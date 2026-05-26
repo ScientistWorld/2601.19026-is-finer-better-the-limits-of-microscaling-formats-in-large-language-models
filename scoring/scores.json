@@ -1,0 +1,61 @@
+{
+  "experiments": {
+    "normal_mse_crossover": {
+      "results": {
+        "bf16_scales": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.2448,
+          "inversion_present": 0.0,
+          "monotonicity_violations": 0.0,
+          "mse_ratio_bs8_over_bs16": 0.7907099181080313
+        },
+        "ue4m3": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.51965,
+          "inversion_present": 1.0,
+          "monotonicity_violations": 2.0,
+          "mse_ratio_bs8_over_bs16": 1.6268089077004342
+        },
+        "ue4m3_s": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.3722,
+          "inversion_present": 0.0,
+          "monotonicity_violations": 0.0,
+          "mse_ratio_bs8_over_bs16": 0.9466116184279492
+        },
+        "ue5m3": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.36835,
+          "inversion_present": 0.0,
+          "monotonicity_violations": 0.0,
+          "mse_ratio_bs8_over_bs16": 0.9404851248164642
+        }
+      }
+    },
+    "scale_range_mitigation": {
+      "results": {
+        "ue4m3": {
+          "min_nonzero_scale": 0.001953125,
+          "mse_reduction_vs_ue4m3": 0.0,
+          "requires_global_scale": 0.0,
+          "scale_bits": 8.0,
+          "scale_mantissa_bits": 3.0
+        },
+        "ue4m3_s": {
+          "min_nonzero_scale": 0.001953125,
+          "mse_reduction_vs_ue4m3": 0.8670038355183752,
+          "requires_global_scale": 1.0,
+          "scale_bits": 8.0,
+          "scale_mantissa_bits": 3.0
+        },
+        "ue5m3": {
+          "min_nonzero_scale": 7.62939453125e-06,
+          "mse_reduction_vs_ue4m3": 0.8669795487483702,
+          "requires_global_scale": 0.0,
+          "scale_bits": 8.0,
+          "scale_mantissa_bits": 3.0
+        }
+      }
+    }
+  }
+}
