@@ -1,5 +1,27 @@
 {
   "experiments": {
+    "ideal_distribution_robustness": {
+      "results": {
+        "bf16_scales": {
+          "distributions_tested": 5.0,
+          "inversion_rate": 0.0,
+          "mean_mse8_over_ue4m3": 0.015008492214237001,
+          "mean_mse_ratio_bs8_over_bs16": 0.7414802570532059
+        },
+        "ue4m3": {
+          "distributions_tested": 5.0,
+          "inversion_rate": 0.8,
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse_ratio_bs8_over_bs16": 1.4238886410754037
+        },
+        "ue5m3": {
+          "distributions_tested": 5.0,
+          "inversion_rate": 0.0,
+          "mean_mse8_over_ue4m3": 0.02471511264560732,
+          "mean_mse_ratio_bs8_over_bs16": 0.9206299652331709
+        }
+      }
+    },
     "normal_mse_crossover": {
       "results": {
         "bf16_scales": {
