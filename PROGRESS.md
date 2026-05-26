@@ -25,7 +25,7 @@
 
 ## Issues
 
-- Current `scoring/scores.json` was generated before the scale-rounding correction. A CPU validation job is being submitted to regenerate the artifact and scores in the container.
+- Current `scoring/scores.json` was generated before the scale-rounding correction. Audit confirmed this is the only blocking issue for restoring `core_claim_plus`, and a CPU validation job is being resubmitted to regenerate the artifact and scores in the container.
 - The reproduced UE4M3 inversion persists across the sampled Normal sigmas rather than crossing back at `2e-2` in this finite-sample run. The core qualitative behavior is reproduced: UE4M3 scale-range limits can make smaller FP4 blocks worse, and UE5M3 removes that failure mode without global scaling.
 - Full LLM perplexity experiments would require large model downloads and GPU inference. The current reproduction focuses on the paper's explicit synthetic MSE experiment, which directly tests the mechanism and mitigation.
 

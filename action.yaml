@@ -5,4 +5,5 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU validation after fixing FP8 scale rounding and adding the analytical decomposition score; regenerates outputs and scores from the corrected method."
+milestone: core_claim
+notes: "CPU validation after audit: regenerate outputs and scores from the corrected FP8 scale rounding implementation and added analytical decomposition score."
