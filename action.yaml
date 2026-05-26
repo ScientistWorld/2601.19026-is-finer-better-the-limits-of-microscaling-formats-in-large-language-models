@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Complementary sigma/distribution train-test split; 66 train and 66 test score values populated across 23 metric definitions; Normal/robustness/theory and slice-normalized scale-range primary metrics differ across slices; validate.py passes; fraction_parent_blocks_inverted reported with zero ranking weight because it is a global diagnostic."
+notes: "Packaging audit complete: synthetic reproduction needs no external downloads; download.sh paths and shared-reference validation pass."
