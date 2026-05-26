@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Packaging audit complete: synthetic reproduction needs no external downloads; download.sh paths and shared-reference validation pass."
+notes: "CPU validation job: regenerate microscaling artifact from method code, evaluate default/train/test scores, and run validate.py --compare."
