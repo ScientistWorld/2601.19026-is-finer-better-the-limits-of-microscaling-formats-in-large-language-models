@@ -22,3 +22,11 @@ Tests whether the narrow-distribution anomaly and UE5M3 mitigation persist beyon
 - **Metric**: `mean_mse_ratio_bs8_over_bs16` (lower is better)
 - **Metric**: `mean_mse8_over_ue4m3` (lower is better)
 - **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`
+
+## Secondary Claim: theory_decomposition_alignment
+
+Tests whether the analytical MSE decomposition agrees with direct Normal-tensor simulation and exposes the paper's three error sources.
+- **Metric**: `mean_theory_to_simulation_relative_error` (lower is better)
+- **Metric**: `max_zero_scale_share` (higher confirms zero-scale dominance at ultra-narrow settings)
+- **Metric**: `mean_xmax_share_gap_bs8_minus_bs16` (higher confirms maximum-element scale error grows at finer blocks)
+- **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`

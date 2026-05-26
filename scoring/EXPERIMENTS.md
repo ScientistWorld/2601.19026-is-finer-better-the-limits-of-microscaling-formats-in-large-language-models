@@ -11,3 +11,7 @@ Tests whether the candidate system achieves robustness while preserving compact 
 ## ideal_distribution_robustness
 
 Tests whether the same robustness pattern holds across several narrow synthetic distributions rather than only on the main Normal setting. This gives future agents an additional axis of variation without changing the core task.
+
+## theory_decomposition_alignment
+
+Tests whether an analytical error model predicts the same reconstruction error measured by direct simulation and whether the expected sources of error become visible in the narrow-distribution regime.

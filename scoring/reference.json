@@ -2,7 +2,7 @@
   "experiments": {
     "normal_mse_crossover": {
       "description": "Synthetic Normal tensor FP4 microscaling MSE crossover. The paper reports that UE4M3 scales invert the expected block-size trend near sigma=2e-2, while BF16/non-quantized scales remain monotonic and UE5M3 mitigates the scale-range failure.",
-      "weight": 0.5,
+      "weight": 0.4,
       "primary_metric": "inversion_present",
       "metrics": {
         "crossover_sigma_8_vs_16": {"higher_is_better": false, "coefficient": -0.2},
@@ -48,7 +48,7 @@
     },
     "ideal_distribution_robustness": {
       "description": "Additional ideal-distribution reproduction of the paper's Fig. 3(b) claim: several narrow synthetic distributions show qualitatively similar block-size behavior under UE4M3, while the proposed UE5M3 scale range reduces the anomaly.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "inversion_rate",
       "metrics": {
         "distributions_tested": {"higher_is_better": true, "coefficient": 0.2},
@@ -80,9 +80,31 @@
         }
       }
     },
+    "theory_decomposition_alignment": {
+      "description": "Secondary theoretical-framework target. The paper reports near-exact agreement between analytical MSE estimates and Normal-distribution simulations, and decomposes quantized-scale error into non-maximum element, maximum-element, and zero-scale contributions.",
+      "weight": 0.2,
+      "primary_metric": "mean_theory_to_simulation_relative_error",
+      "metrics": {
+        "settings_tested": {"higher_is_better": true, "coefficient": 0.2},
+        "mean_theory_to_simulation_relative_error": {"higher_is_better": false, "coefficient": -1.0},
+        "max_zero_scale_share": {"higher_is_better": true, "coefficient": 0.3},
+        "mean_xmax_share_gap_bs8_minus_bs16": {"higher_is_better": true, "coefficient": 0.3},
+        "mean_theory_mse_ratio_bs8_over_bs16": {"higher_is_better": true, "coefficient": 0.2}
+      },
+      "results": {
+        "ue4m3_theory": {
+          "type": "proposed",
+          "settings_tested": 8.0,
+          "mean_theory_to_simulation_relative_error": 0.0,
+          "max_zero_scale_share": 1.0,
+          "mean_xmax_share_gap_bs8_minus_bs16": 0.0,
+          "mean_theory_mse_ratio_bs8_over_bs16": 1.0
+        }
+      }
+    },
     "scale_range_mitigation": {
       "description": "Scale-format constraint and mitigation target. UE5M3 keeps 8 scale bits and 3 mantissa bits like UE4M3, but extends the minimum nonzero scale from 2^-9 to 2^-17 without requiring global per-tensor scaling.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "min_nonzero_scale",
       "metrics": {
         "min_nonzero_scale": {"higher_is_better": false, "coefficient": -1.0},

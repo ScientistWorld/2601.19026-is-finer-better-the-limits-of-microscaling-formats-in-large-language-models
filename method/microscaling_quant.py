@@ -85,14 +85,8 @@ def quantize_scales(scales: np.ndarray, scale_format: ScaleFormat) -> np.ndarray
         return scales
 
     levels = scale_format.levels
-    edges = np.concatenate(
-        ([levels[0] / 2.0], (levels[1:] + levels[:-1]) / 2.0, [np.inf])
-    )
-    bins = np.searchsorted(edges, scales, side="right") - 1
-    out = np.zeros_like(scales)
-    nonzero = bins > 0
-    out[nonzero] = levels[np.clip(bins[nonzero] - 1, 0, len(levels) - 1)]
-    return out
+    extended_levels = np.concatenate(([0.0], levels))
+    return _nearest_levels(scales, extended_levels)
 
 
 def microscale_quantize(

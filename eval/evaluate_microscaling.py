@@ -26,21 +26,19 @@ def evaluate(artifact: Path) -> dict:
         "experiments": {
             "normal_mse_crossover": {"results": {}},
             "ideal_distribution_robustness": {"results": {}},
+            "theory_decomposition_alignment": {"results": {}},
             "scale_range_mitigation": {"results": {}},
         }
     }
 
     for method in ["bf16_scales", "ue4m3", "ue4m3_s", "ue5m3"]:
-        crossover_sigma = 0.0
-        saw_inversion = False
+        inverted_sigmas = []
         for key in sorted_sigmas:
             bs8 = float(sweep[key][method]["8"]["mse"])
             bs16 = float(sweep[key][method]["16"]["mse"])
             if bs8 > bs16:
-                saw_inversion = True
-            elif saw_inversion:
-                crossover_sigma = float(key)
-                break
+                inverted_sigmas.append(float(key))
+        crossover_sigma = max(inverted_sigmas) if inverted_sigmas else 0.0
         by_bs = sweep[narrow_key][method]
         mse8 = float(by_bs["8"]["mse"])
         mse16 = float(by_bs["16"]["mse"])
@@ -72,6 +70,29 @@ def evaluate(artifact: Path) -> dict:
                 "mean_mse_ratio_bs8_over_bs16": sum(ratios) / len(ratios),
                 "mean_mse8_over_ue4m3": sum(mse8_over_ue4m3) / len(mse8_over_ue4m3),
             }
+
+    theory = data.get("theory_decomposition", {})
+    if theory:
+        relative_errors = []
+        zero_shares = []
+        xmax_share_gaps = []
+        total_ratios = []
+        for sigma_key, by_block in theory.items():
+            for item in by_block.values():
+                relative_errors.append(float(item["theory_to_simulation_relative_error"]))
+                zero_shares.append(float(item["share_zero_scale"]))
+            if "8" in by_block and "16" in by_block:
+                bs8 = by_block["8"]
+                bs16 = by_block["16"]
+                xmax_share_gaps.append(float(bs8["share_xmax"]) - float(bs16["share_xmax"]))
+                total_ratios.append(float(bs8["mse_theory"]) / float(bs16["mse_theory"]))
+        scores["experiments"]["theory_decomposition_alignment"]["results"]["ue4m3_theory"] = {
+            "settings_tested": float(sum(len(v) for v in theory.values())),
+            "mean_theory_to_simulation_relative_error": sum(relative_errors) / len(relative_errors),
+            "max_zero_scale_share": max(zero_shares),
+            "mean_xmax_share_gap_bs8_minus_bs16": sum(xmax_share_gaps) / len(xmax_share_gaps),
+            "mean_theory_mse_ratio_bs8_over_bs16": sum(total_ratios) / len(total_ratios),
+        }
 
     scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3"] = {
         "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),

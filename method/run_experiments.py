@@ -17,6 +17,7 @@ from microscaling_quant import (
     mse,
     per_parent_block_mse,
 )
+from microscaling_theory import quantized_scale_theory_mse
 
 
 def run(args: argparse.Namespace) -> dict:
@@ -46,6 +47,7 @@ def run(args: argparse.Namespace) -> dict:
         "normal_sweep": {},
         "per_block_inversion": {},
         "ideal_distribution_robustness": {},
+        "theory_decomposition": {},
     }
 
     for sigma in sigmas:
@@ -107,6 +109,25 @@ def run(args: argparse.Namespace) -> dict:
                 "inversion_present": float(mse8 > mse16),
             }
 
+    if args.include_theory:
+        theory_sigmas = [float(s) for s in args.theory_sigmas.split(",")]
+        for sigma in theory_sigmas:
+            sigma_key = f"{sigma:.6g}"
+            results["theory_decomposition"][sigma_key] = {}
+            for bs in [8, 16]:
+                contribution = quantized_scale_theory_mse(
+                    sigma,
+                    bs,
+                    UE4M3_SCALES,
+                    grid_points=args.theory_grid_points,
+                )
+                empirical_key = min(results["normal_sweep"], key=lambda k: abs(float(k) - sigma))
+                empirical = float(results["normal_sweep"][empirical_key]["ue4m3"][str(bs)]["mse"])
+                item = contribution.to_dict()
+                item["mse_empirical"] = empirical
+                item["theory_to_simulation_relative_error"] = abs(item["mse_theory"] - empirical) / empirical
+                results["theory_decomposition"][sigma_key][str(bs)] = item
+
     return results
 
 
@@ -118,6 +139,9 @@ def main() -> None:
     parser.add_argument("--sigmas", default="0.005,0.01,0.015,0.02,0.03,0.04")
     parser.add_argument("--block-sizes", default="8,16,32")
     parser.add_argument("--inversion-sigma", type=float, default=0.01)
+    parser.add_argument("--include-theory", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--theory-sigmas", default="0.005,0.01,0.02,0.04")
+    parser.add_argument("--theory-grid-points", type=int, default=65)
     args = parser.parse_args()
 
     results = run(args)

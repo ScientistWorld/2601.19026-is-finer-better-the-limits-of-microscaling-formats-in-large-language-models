@@ -13,5 +13,6 @@ set -e
 
 cd /home/user
 
+python method/sanity_checks.py
 bash scripts/reproduce.sh
 python validate.py --compare

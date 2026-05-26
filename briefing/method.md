@@ -8,7 +8,7 @@ The paper analyzes a counterintuitive failure mode in FP4 microscaling quantizat
 
 The method partitions tensors into fixed-size blocks. Each block uses its absolute maximum divided by the FP4 E2M1 maximum value, 6, as the block scale. The scale is either left effectively unquantized, quantized to unsigned FP8 E4M3, quantized to unsigned FP8 E4M3 after dynamic per-tensor scaling, or quantized to the proposed unsigned FP8 E5M3 format. Elements are divided by the block scale, rounded to the nearest FP4 E2M1 level, and multiplied by the scale to reconstruct the tensor.
 
-The paper studies this computation experimentally on LLM weights/activations and on ideal Normal distributions, and derives a theory that decomposes FP8-scale error into non-maximum element error, maximum-element scale error, and zero-scale rounding.
+The paper studies this computation experimentally on LLM weights/activations and on ideal Normal distributions. It also derives a theory that decomposes FP8-scale error into non-maximum element error, maximum-element scale error, and zero-scale rounding; this workspace includes a lightweight version of that decomposition for the Normal-distribution benchmark.
 
 ## Main Claims
 

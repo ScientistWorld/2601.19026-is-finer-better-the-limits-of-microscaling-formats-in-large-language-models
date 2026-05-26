@@ -5,6 +5,8 @@
 - Read the paper and identified the minimum core claim that can be reproduced without full LLM inference: FP4 microscaling MSE behavior on Normal tensor distributions.
 - Implemented the paper's actual block-wise FP4 E2M1 microscaling computation with BF16/non-quantized scales, UE4M3 scales, UE4M3 with per-tensor scaling, and proposed UE5M3 scales.
 - Added a method artifact writer and method-independent evaluator.
+- Corrected FP8 scale nearest-rounding so only values below half the minimum nonzero scale underflow to zero.
+- Added an Appendix F-style analytical decomposition for UE4M3 scale error on Normal tensors.
 
 ## Results
 
@@ -23,6 +25,7 @@
 
 ## Issues
 
+- Current `scoring/scores.json` was generated before the scale-rounding correction. A CPU validation job is being submitted to regenerate the artifact and scores in the container.
 - The reproduced UE4M3 inversion persists across the sampled Normal sigmas rather than crossing back at `2e-2` in this finite-sample run. The core qualitative behavior is reproduced: UE4M3 scale-range limits can make smaller FP4 blocks worse, and UE5M3 removes that failure mode without global scaling.
 - Full LLM perplexity experiments would require large model downloads and GPU inference. The current reproduction focuses on the paper's explicit synthetic MSE experiment, which directly tests the mechanism and mitigation.
 
