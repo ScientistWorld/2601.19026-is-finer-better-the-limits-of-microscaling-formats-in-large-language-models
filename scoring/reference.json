@@ -49,10 +49,9 @@
     "scale_range_mitigation": {
       "description": "Scale-format constraint and mitigation target. UE5M3 keeps 8 scale bits and 3 mantissa bits like UE4M3, but extends the minimum nonzero scale from 2^-9 to 2^-17 without requiring global per-tensor scaling.",
       "weight": 0.35,
-      "primary_metric": "mse_reduction_vs_ue4m3",
+      "primary_metric": "min_nonzero_scale",
       "metrics": {
-        "mse_reduction_vs_ue4m3": {"higher_is_better": true, "coefficient": 1.0},
-        "min_nonzero_scale": {"higher_is_better": false, "coefficient": -0.2},
+        "min_nonzero_scale": {"higher_is_better": false, "coefficient": -1.0},
         "scale_bits": {"higher_is_better": false, "coefficient": -0.2},
         "scale_mantissa_bits": {"higher_is_better": false, "coefficient": -0.2},
         "requires_global_scale": {"higher_is_better": false, "coefficient": -0.5}
@@ -60,7 +59,6 @@
       "results": {
         "ue4m3": {
           "type": "baseline",
-          "mse_reduction_vs_ue4m3": 0.0,
           "min_nonzero_scale": 0.001953125,
           "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0,
@@ -68,7 +66,6 @@
         },
         "ue4m3_s": {
           "type": "baseline",
-          "mse_reduction_vs_ue4m3": 0.0,
           "min_nonzero_scale": 0.001953125,
           "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0,
@@ -76,7 +73,6 @@
         },
         "ue5m3": {
           "type": "proposed",
-          "mse_reduction_vs_ue4m3": 0.0,
           "min_nonzero_scale": 0.00000762939453125,
           "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0,

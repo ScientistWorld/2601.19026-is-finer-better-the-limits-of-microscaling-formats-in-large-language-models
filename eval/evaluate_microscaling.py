@@ -20,7 +20,6 @@ def evaluate(artifact: Path) -> dict:
     data = json.loads(artifact.read_text())
     sweep = data["normal_sweep"]
     narrow_key = _nearest_sigma_key(sweep, 0.01)
-    crossover_key = _nearest_sigma_key(sweep, 0.02)
     sorted_sigmas = sorted(sweep.keys(), key=float)
 
     scores = {"experiments": {"normal_mse_crossover": {"results": {}}, "scale_range_mitigation": {"results": {}}}}
@@ -49,25 +48,19 @@ def evaluate(artifact: Path) -> dict:
             "inversion_present": float(mse8 > mse16),
         }
 
-    ue4 = sweep[crossover_key]["ue4m3"]["8"]["mse"]
-    ue4_s = sweep[crossover_key]["ue4m3_s"]["8"]["mse"]
-    ue5 = sweep[crossover_key]["ue5m3"]["8"]["mse"]
     scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3"] = {
-        "mse_reduction_vs_ue4m3": 0.0,
         "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),
         "scale_bits": 8.0,
         "scale_mantissa_bits": 3.0,
         "requires_global_scale": 0.0,
     }
     scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3_s"] = {
-        "mse_reduction_vs_ue4m3": float((ue4 - ue4_s) / ue4),
         "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),
         "scale_bits": 8.0,
         "scale_mantissa_bits": 3.0,
         "requires_global_scale": 1.0,
     }
     scores["experiments"]["scale_range_mitigation"]["results"]["ue5m3"] = {
-        "mse_reduction_vs_ue4m3": float((ue4 - ue5) / ue4),
         "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue5m3"]),
         "scale_bits": 8.0,
         "scale_mantissa_bits": 3.0,

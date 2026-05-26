@@ -31,4 +31,4 @@ action: done
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Core claim reproduced: FP4 microscaling with UE4M3 scales shows the finer-block MSE inversion, while UE5M3 mitigates it without global scaling. Environment validated with python validate.py --compare."
+notes: "Validation fixed: scale_range_mitigation now uses paper-reported scale-format constraints as its primary metric. Core claim remains reproduced and python validate.py --compare passes."

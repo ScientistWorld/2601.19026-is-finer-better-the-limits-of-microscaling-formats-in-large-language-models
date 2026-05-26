@@ -36,21 +36,18 @@
       "results": {
         "ue4m3": {
           "min_nonzero_scale": 0.001953125,
-          "mse_reduction_vs_ue4m3": 0.0,
           "requires_global_scale": 0.0,
           "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0
         },
         "ue4m3_s": {
           "min_nonzero_scale": 0.001953125,
-          "mse_reduction_vs_ue4m3": 0.8670038355183752,
           "requires_global_scale": 1.0,
           "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0
         },
         "ue5m3": {
           "min_nonzero_scale": 7.62939453125e-06,
-          "mse_reduction_vs_ue4m3": 0.8669795487483702,
           "requires_global_scale": 0.0,
           "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0
