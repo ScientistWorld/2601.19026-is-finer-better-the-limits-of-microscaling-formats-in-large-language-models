@@ -18,10 +18,21 @@
   - Unknown candidate scale formats must now provide `metadata.scale_formats` with scale width and mantissa information instead of silently receiving the 8-bit/3-mantissa/no-global-scale assumption.
 - Added required `description` fields for every metric in `scoring/reference.json`.
 - Set fixed coverage counters (`distributions_tested`, `settings_tested`) to coefficient `0.0` so they remain coverage checks instead of constant ranking signal.
+- After the first real split run, set `fraction_parent_blocks_inverted` to coefficient `0.0`.
+  - The metric is still emitted in both score files as a useful diagnostic.
+  - It is computed from a single global artifact field at sigma `0.01`, so it is not an independently held-out train/test metric and should not affect rankings.
+
+## First Runtime Results
+
+- Job `1e53b875-c6a` completed with exit code `0` on a CPU test resource.
+- The job wrote both `scoring/scores_train.json` and `scoring/scores_test.json`.
+- Every experiment in `scoring/reference.json` is present in both split score files, and each experiment has matching method identifiers across train and test.
+- Train/test scores are not byte-identical: the Normal, robustness, and theory slices show metric movement across their complementary sigma/distribution settings.
+- `scale_range_mitigation` is intentionally identical across train and test because it scores method-format constraints from metadata rather than data-dependent behavior.
 
 ## Runtime Concerns For Next Iteration
 
-- I did not execute the Python evaluators, per the file-edit-only instruction. The runner should check that the new BF16-relative metrics appear in both split score files.
-- The new quality metrics require candidate artifacts to retain the `bf16_scales` reference entries in `normal_sweep` and `ideal_distribution_robustness`. That is intentional for this artifact schema, but a future method that omits the reference baseline will fail evaluation until it emits the same comparison anchors.
-- `fraction_parent_blocks_inverted` still comes from a single artifact field, so it is not independently split between train and test. The added BF16-relative metrics reduce reliance on that shared field, but a future runner could improve the artifact schema by recording per-block inversion at train/test-specific sigmas.
+- The BF16-relative metrics appeared in both split score files.
+- The quality metrics require candidate artifacts to retain the `bf16_scales` reference entries in `normal_sweep` and `ideal_distribution_robustness`. That is intentional for this artifact schema, but a future method that omits the reference baseline will fail evaluation until it emits the same comparison anchors.
+- A future artifact schema could record per-block inversion at train/test-specific sigmas, at which point `fraction_parent_blocks_inverted` could be promoted back from diagnostic context to a ranking metric.
 - Git worktree-wide status/diff commands hit an unrelated pre-existing `manifest.json` file-type issue. I used path-scoped git commands for the files touched in this pass.

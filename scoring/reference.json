@@ -9,7 +9,7 @@
         "mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -1.0, "description": "Relative reconstruction error of finer blocks versus coarser blocks at the slice's primary sigma."},
         "mse8_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.6, "description": "Absolute block-size-8 MSE relative to the non-quantized BF16-scale reference at the same sigma."},
         "mse16_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.4, "description": "Absolute block-size-16 MSE relative to the non-quantized BF16-scale reference at the same sigma."},
-        "fraction_parent_blocks_inverted": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of parent blocks where finer block-size quantization has higher error than the coarser comparison."},
+        "fraction_parent_blocks_inverted": {"higher_is_better": false, "coefficient": 0.0, "description": "Global artifact diagnostic for parent blocks where finer block-size quantization has higher error; reported for context rather than ranking because it is not independently split."},
         "monotonicity_violations": {"higher_is_better": false, "coefficient": -0.5, "description": "Count of adjacent block-size comparisons that violate the expected monotonic MSE trend."},
         "inversion_present": {"higher_is_better": false, "coefficient": -1.0, "description": "Binary indicator that the slice's primary sigma has higher MSE at block size 8 than block size 16."}
       },

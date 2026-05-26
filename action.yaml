@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run CPU train/test split evaluators against outputs/microscaling_results.json and populate scores_train/test."
+notes: "Complementary sigma/distribution train-test split; 63 train and 63 test score values populated across 22 metric definitions; Normal/robustness/theory scores differ across slices, scale-format constraint is intentionally static; fraction_parent_blocks_inverted reported with zero ranking weight because it is a global diagnostic."
