@@ -1,0 +1,116 @@
+{
+  "paper": {
+    "arxiv_id": "2601.19026",
+    "title": "Is Finer Better? The Limits of Microscaling Formats in Large Language Models",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.006,
+    "total_cpu_hours_used": 0.006,
+    "gpu_budget": 30,
+    "duration_sec": 693.4,
+    "cost_usd": null,
+    "input_tokens": 3065585,
+    "output_tokens": 28894,
+    "cached_input_tokens": 2761600,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 3065585,
+    "num_turns": 75,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 1,
+    "time_breakdown": {
+      "working": 523.2113480567932,
+      "building": 0.17312288284301758,
+      "installing": 8.622813940048218,
+      "waiting": 23.777873754501343
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1779833461.541211,
+      "finished_at": 1779834154.8978145,
+      "duration_sec": 693.4,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.006,
+      "time_breakdown": {
+        "working": 523.2113480567932,
+        "building": 0.17312288284301758,
+        "installing": 8.622813940048218,
+        "waiting": 23.777873754501343
+      },
+      "cost_usd": null,
+      "input_tokens": 3065585,
+      "output_tokens": 28894,
+      "cached_input_tokens": 2761600,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 3065585,
+      "num_turns": 75,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 60,
+        "file_edit": 15
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "8cb683bd-73b",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "06be4003",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 20.4,
+          "submitted_at": 1779834001.2167532,
+          "started_at": 1779834003.1983519,
+          "completed_at": 1779834023.5908794
+        }
+      ],
+      "progress_log": "### [2026-05-26 22:11] - none\n- Read the paper and identified FP4 microscaling with FP8 scale quantization as the core algorithm.\n- Implemented the quantization pipeline and prepared a CPU reproduction job, but no job result has been returned yet.\n\n### [2026-05-26 22:28] - core_claim\n- CPU job `8cb683bd-73b` ran the FP4 microscaling reproduction end-to-end and wrote `outputs/microscaling_results.json` plus `scoring/scores.json`.\n- UE4M3 scales reproduced the paper's central failure mode: at `sigma=0.01`, block size 8 had `1.627x` the MSE of block size 16, while BF16/non-quantized scales stayed monotonic.\n- UE5M3 reproduced the proposed mitigation: at `sigma=0.02`, it reduced UE4M3 block-size-8 MSE by `86.70%` without requiring global per-tensor scaling.\n- `python validate.py --compare` passed all scoring and structure checks."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

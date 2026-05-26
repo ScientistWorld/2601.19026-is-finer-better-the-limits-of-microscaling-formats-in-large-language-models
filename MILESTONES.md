@@ -26,4 +26,4 @@
 - `python validate.py --compare` passed all scoring and structure checks.
 
 ## Stop Justification
-- Core claim reproduced and environment packaged. Remaining work for higher milestones would add LLM perplexity/accuracy experiments or Appendix F decomposition.
+- Completed at milestone `core_claim`.
