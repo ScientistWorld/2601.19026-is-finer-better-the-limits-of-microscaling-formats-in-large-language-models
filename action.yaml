@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: secondary_claims
-notes: "Final verification passed; workspace is ready as a secondary_claims gym."
+notes: "CPU validation job for custom-output wrapper fix; run.sh now smoke-tests a non-default artifact before regenerating full scores."
