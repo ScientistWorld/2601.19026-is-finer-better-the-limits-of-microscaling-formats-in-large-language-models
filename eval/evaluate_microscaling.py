@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Evaluate microscaling reproduction artifacts.
+
+This file intentionally imports nothing from method/. It reads the JSON artifact
+written by any candidate implementation and computes the benchmark scores.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+def _nearest_sigma_key(sweep: dict, sigma: float) -> str:
+    return min(sweep.keys(), key=lambda k: abs(float(k) - sigma))
+
+
+def evaluate(artifact: Path) -> dict:
+    data = json.loads(artifact.read_text())
+    sweep = data["normal_sweep"]
+    narrow_key = _nearest_sigma_key(sweep, 0.01)
+    crossover_key = _nearest_sigma_key(sweep, 0.02)
+    sorted_sigmas = sorted(sweep.keys(), key=float)
+
+    scores = {"experiments": {"normal_mse_crossover": {"results": {}}, "scale_range_mitigation": {"results": {}}}}
+
+    for method in ["bf16_scales", "ue4m3", "ue4m3_s", "ue5m3"]:
+        crossover_sigma = 0.0
+        saw_inversion = False
+        for key in sorted_sigmas:
+            bs8 = float(sweep[key][method]["8"]["mse"])
+            bs16 = float(sweep[key][method]["16"]["mse"])
+            if bs8 > bs16:
+                saw_inversion = True
+            elif saw_inversion:
+                crossover_sigma = float(key)
+                break
+        by_bs = sweep[narrow_key][method]
+        mse8 = float(by_bs["8"]["mse"])
+        mse16 = float(by_bs["16"]["mse"])
+        mse32 = float(by_bs["32"]["mse"])
+        inv = data["per_block_inversion"][method]
+        scores["experiments"]["normal_mse_crossover"]["results"][method] = {
+            "crossover_sigma_8_vs_16": crossover_sigma,
+            "mse_ratio_bs8_over_bs16": mse8 / mse16,
+            "fraction_parent_blocks_inverted": float(inv["fraction_bs8_worse_than_bs16"]),
+            "monotonicity_violations": float((mse8 > mse16) + (mse16 > mse32)),
+            "inversion_present": float(mse8 > mse16),
+        }
+
+    ue4 = sweep[crossover_key]["ue4m3"]["8"]["mse"]
+    ue4_s = sweep[crossover_key]["ue4m3_s"]["8"]["mse"]
+    ue5 = sweep[crossover_key]["ue5m3"]["8"]["mse"]
+    scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3"] = {
+        "mse_reduction_vs_ue4m3": 0.0,
+        "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),
+        "scale_bits": 8.0,
+        "scale_mantissa_bits": 3.0,
+        "requires_global_scale": 0.0,
+    }
+    scores["experiments"]["scale_range_mitigation"]["results"]["ue4m3_s"] = {
+        "mse_reduction_vs_ue4m3": float((ue4 - ue4_s) / ue4),
+        "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue4m3"]),
+        "scale_bits": 8.0,
+        "scale_mantissa_bits": 3.0,
+        "requires_global_scale": 1.0,
+    }
+    scores["experiments"]["scale_range_mitigation"]["results"]["ue5m3"] = {
+        "mse_reduction_vs_ue4m3": float((ue4 - ue5) / ue4),
+        "min_nonzero_scale": float(data["metadata"]["scale_min_nonzero"]["ue5m3"]),
+        "scale_bits": 8.0,
+        "scale_mantissa_bits": 3.0,
+        "requires_global_scale": 0.0,
+    }
+    return scores
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--artifact", default="outputs/microscaling_results.json")
+    parser.add_argument("--output", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    scores = evaluate(Path(args.artifact))
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2, sort_keys=True))
+    print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    main()

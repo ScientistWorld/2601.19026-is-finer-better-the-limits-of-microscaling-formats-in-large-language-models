@@ -1,0 +1,88 @@
+{
+  "experiments": {
+    "normal_mse_crossover": {
+      "description": "Synthetic Normal tensor FP4 microscaling MSE crossover. The paper reports that UE4M3 scales invert the expected block-size trend near sigma=2e-2, while BF16/non-quantized scales remain monotonic and UE5M3 mitigates the scale-range failure.",
+      "weight": 0.65,
+      "primary_metric": "inversion_present",
+      "metrics": {
+        "crossover_sigma_8_vs_16": {"higher_is_better": false, "coefficient": -0.2},
+        "mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -1.0},
+        "fraction_parent_blocks_inverted": {"higher_is_better": false, "coefficient": -0.5},
+        "monotonicity_violations": {"higher_is_better": false, "coefficient": -0.5},
+        "inversion_present": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "bf16_scales": {
+          "type": "baseline",
+          "crossover_sigma_8_vs_16": 0.0,
+          "mse_ratio_bs8_over_bs16": 1.0,
+          "fraction_parent_blocks_inverted": 0.0,
+          "monotonicity_violations": 0.0,
+          "inversion_present": 0.0
+        },
+        "ue4m3": {
+          "type": "baseline",
+          "crossover_sigma_8_vs_16": 0.02,
+          "mse_ratio_bs8_over_bs16": 1.0,
+          "fraction_parent_blocks_inverted": 0.25,
+          "monotonicity_violations": 1.0,
+          "inversion_present": 1.0
+        },
+        "ue4m3_s": {
+          "type": "baseline",
+          "crossover_sigma_8_vs_16": 0.0,
+          "mse_ratio_bs8_over_bs16": 1.0,
+          "fraction_parent_blocks_inverted": 0.0,
+          "monotonicity_violations": 0.0,
+          "inversion_present": 0.0
+        },
+        "ue5m3": {
+          "type": "proposed",
+          "crossover_sigma_8_vs_16": 0.0,
+          "mse_ratio_bs8_over_bs16": 1.0,
+          "fraction_parent_blocks_inverted": 0.0,
+          "monotonicity_violations": 0.0,
+          "inversion_present": 0.0
+        }
+      }
+    },
+    "scale_range_mitigation": {
+      "description": "Scale-format constraint and mitigation target. UE5M3 keeps 8 scale bits and 3 mantissa bits like UE4M3, but extends the minimum nonzero scale from 2^-9 to 2^-17 without requiring global per-tensor scaling.",
+      "weight": 0.35,
+      "primary_metric": "mse_reduction_vs_ue4m3",
+      "metrics": {
+        "mse_reduction_vs_ue4m3": {"higher_is_better": true, "coefficient": 1.0},
+        "min_nonzero_scale": {"higher_is_better": false, "coefficient": -0.2},
+        "scale_bits": {"higher_is_better": false, "coefficient": -0.2},
+        "scale_mantissa_bits": {"higher_is_better": false, "coefficient": -0.2},
+        "requires_global_scale": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "ue4m3": {
+          "type": "baseline",
+          "mse_reduction_vs_ue4m3": 0.0,
+          "min_nonzero_scale": 0.001953125,
+          "scale_bits": 8.0,
+          "scale_mantissa_bits": 3.0,
+          "requires_global_scale": 0.0
+        },
+        "ue4m3_s": {
+          "type": "baseline",
+          "mse_reduction_vs_ue4m3": 0.0,
+          "min_nonzero_scale": 0.001953125,
+          "scale_bits": 8.0,
+          "scale_mantissa_bits": 3.0,
+          "requires_global_scale": 1.0
+        },
+        "ue5m3": {
+          "type": "proposed",
+          "mse_reduction_vs_ue4m3": 0.0,
+          "min_nonzero_scale": 0.00000762939453125,
+          "scale_bits": 8.0,
+          "scale_mantissa_bits": 3.0,
+          "requires_global_scale": 0.0
+        }
+      }
+    }
+  }
+}

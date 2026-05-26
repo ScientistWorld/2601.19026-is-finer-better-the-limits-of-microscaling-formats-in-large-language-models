@@ -15,7 +15,9 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-26 22:11] - none
+- Read the paper and identified FP4 microscaling with FP8 scale quantization as the core algorithm.
+- Implemented the quantization pipeline and prepared a CPU reproduction job, but no job result has been returned yet.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

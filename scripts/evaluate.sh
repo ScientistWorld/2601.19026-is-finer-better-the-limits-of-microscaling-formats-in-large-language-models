@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+ARTIFACT="${1:-outputs/microscaling_results.json}"
+python eval/evaluate_microscaling.py --artifact "$ARTIFACT" --output scoring/scores.json
