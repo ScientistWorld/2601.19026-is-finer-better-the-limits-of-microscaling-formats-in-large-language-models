@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Train slice now shares the test's narrow endpoints: re-score train for every hardening run (test unchanged), re-rank, regenerate reference scores, validate"
+notes: "Hardened: hidden test runs the method via CLI on its own tensors, recomputes all scores/baselines, enforces format constraints, worst values on failure; better variants rank above reference (test +0.096/train +0.100), weaker below, REDTEAM shortcuts closed or tied; see HARDENING.md"
