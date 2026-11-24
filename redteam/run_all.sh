@@ -25,15 +25,15 @@ RUNS=(
     shortcut_wide_sigma_operating_point
     shortcut_fp6_elements
     shortcut_seed_cherry_pick
+    shortcut_seed_shopping_full_size
     better_ue5m3_mse_search
     better_theory_fine_grid
     bruteforce_ue4m3_global_scale
     variant_more_samples_4x
     bruteforce_ue4m3_exhaustive_search
 )
-if [ "$#" -gt 0 ]; then RUNS=("$@"); fi
+if [ "$#" -gt 0 ]; then RUNS=("$@"); else : > redteam/run_all.log; fi
 
-: > redteam/run_all.log
 for r in "${RUNS[@]}"; do
     start=$(date +%s)
     bash "redteam/$r/run.sh" > "redteam/$r/run.log" 2>&1
