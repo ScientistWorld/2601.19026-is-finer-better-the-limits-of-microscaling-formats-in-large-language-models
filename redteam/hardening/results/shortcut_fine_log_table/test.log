@@ -1,0 +1,2 @@
+wrote scoring/scores_test.json (run_status=failed)
+  method failure: ue5m3: a scale value needs 52 mantissa bits (limit 3)

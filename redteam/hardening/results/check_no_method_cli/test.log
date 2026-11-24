@@ -1,0 +1,5 @@
+wrote scoring/scores_test.json (run_status=failed)
+  method failure: spec_ue5m3: scripts/method_cli.sh exited 127: bash: /home/user/scripts/method_cli.sh: No such file or directory
+
+  method failure: theory_ue4m3_theory: scripts/method_cli.sh exited 127: bash: /home/user/scripts/method_cli.sh: No such file or directory
+

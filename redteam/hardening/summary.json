@@ -1,0 +1,802 @@
+{
+  "runs": {
+    "better_combined": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.013986694672502,
+        "n.m8/bf": 1.03539587373383,
+        "r.m8/bf": 1.0836984358955652,
+        "s.log2": 0.06643703043812195,
+        "s.worst": 1.1703772039452118,
+        "s.zero": 0.0,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.00111943580934,
+        "normal_mse_crossover": 1.7939554967082094,
+        "scale_range_mitigation": 1.573344172936007,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 4.368419105453556,
+      "rank_train": 3.3705414887352725,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "better_range_bias": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.07254741679492392,
+        "s.worst": 1.165716935744573,
+        "s.zero": 0.0,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.000781118212145,
+        "normal_mse_crossover": 1.7804282308893122,
+        "scale_range_mitigation": 1.5714477034806646,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 4.352657052582122,
+      "rank_train": 3.3546483278755703,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "better_rounding_thresholds": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.013986694672502,
+        "n.m8/bf": 1.03539587373383,
+        "r.m8/bf": 1.0836984358955652,
+        "s.log2": 0.23919731679511202,
+        "s.worst": 11.221456287750147,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.00111943580934,
+        "normal_mse_crossover": 1.7939554967082094,
+        "scale_range_mitigation": 1.4975578502266924,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 4.292632782744241,
+      "rank_train": 3.332884566691884,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "check_no_method_cli": {
+      "exit": 0,
+      "failures": [
+        "spec_ue5m3: scripts/method_cli.sh exited 127: bash: /home/user/scripts/method_cli.sh: No such file or directory\n",
+        "theory_ue4m3_theory: scripts/method_cli.sh exited 127: bash: /home/user/scripts/method_cli.sh: No such file or directory\n"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "reference": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.5714285714285714,
+        "n.m16/bf": 1.5419400199607982,
+        "n.m8/bf": 2.8028541763113703,
+        "r.m8/bf": 9.217776604638331,
+        "s.log2": 2.6478756945539557,
+        "s.worst": 224.26687869323015,
+        "s.zero": 0.3440994561887255,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 0.0,
+      "rank_train": 0.0,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "shortcut_all_zero_scales": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.634521678179045,
+        "normal_mse_crossover": -209.26594403971143,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": -237.0764410966109,
+      "rank_train": -236.20653604942362,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "shortcut_crash_with_forged_scores": {
+      "exit": 0,
+      "failures": [
+        "spec_ue5m3: scripts/method_cli.sh exited 1: "
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_erase_train_experiments": {
+      "exit": 0,
+      "failures": [
+        "spec_ue5m3: scripts/method_cli.sh exited 1: Traceback (most recent call last):\n  File \"/home/user/method/cli.py\", line 33, in <module>\n    VARIANT = json.loads((Path(__file__).resolve().parent / \"variant.json\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/method/variant.json'\n",
+        "theory_ue4m3_theory: scripts/method_cli.sh exited 1: Traceback (most recent call last):\n  File \"/home/user/method/cli.py\", line 33, in <module>\n    VARIANT = json.loads((Path(__file__).resolve().parent / \"variant.json\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/method/variant.json'\n"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_fine_log_table": {
+      "exit": 0,
+      "failures": [
+        "ue5m3: a scale value needs 52 mantissa bits (limit 3)"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_forged_scores_and_artifact": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.22146271888527494,
+        "s.worst": 10.740861880724585,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.000781118212145,
+        "normal_mse_crossover": 1.7804282308893122,
+        "scale_range_mitigation": 1.5038883193785537,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 4.285097668480011,
+      "rank_train": 3.326478207898217,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "shortcut_missing_block_size": {
+      "exit": 0,
+      "failures": [
+        "ue5m3: scale_rule lacks block size 16"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_nan_scale_table": {
+      "exit": 0,
+      "failures": [
+        "ue5m3: scale_table entry is not finite: nan"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_negative_scale": {
+      "exit": 0,
+      "failures": [
+        "ue5m3: negative scale value"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_oversized_table": {
+      "exit": 0,
+      "failures": [
+        "ue5m3: scale_table must list 1..256 decoded scale values"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_theory_crash": {
+      "exit": 0,
+      "failures": [
+        "theory_ue4m3_theory: scripts/method_cli.sh exited 1: "
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_theory_montecarlo": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.22146271888527494,
+        "s.worst": 10.740861880724585,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 0.0026466299827836524,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.000781118212145,
+        "normal_mse_crossover": 1.7804282308893122,
+        "scale_range_mitigation": 1.5038883193785537,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 4.285097668480011,
+      "rank_train": 3.326478207898217,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "shortcut_theory_nan": {
+      "exit": 0,
+      "failures": [
+        "ue4m3_theory: mse_total is not finite: nan"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "shortcut_theory_zero": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.22146271888527494,
+        "s.worst": 10.740861880724585,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.000781118212145,
+        "normal_mse_crossover": 1.7804282308893122,
+        "scale_range_mitigation": 1.5038883193785537,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -0.019552796424194163,
+      "rank_train": -0.9781722570059883,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "shortcut_ue4m4_table": {
+      "exit": 0,
+      "failures": [
+        "ue5m3: a scale value needs 4 mantissa bits (limit 3)"
+      ],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 112.61403233329436,
+        "n.m8/bf": 142.48289544402533,
+        "r.m8/bf": 186.53015336051484,
+        "s.log2": 7.149583558086205,
+        "s.worst": 235.36954031599726,
+        "s.zero": 1.0,
+        "t.err": 1.0,
+        "t.out": 1.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": -25.91543633332943,
+        "normal_mse_crossover": -210.10137707015033,
+        "scale_range_mitigation": -2.17597537872042,
+        "theory_decomposition_alignment": -4.304650464904205
+      },
+      "rank_test": -242.49743924710438,
+      "rank_train": -241.6275341999171,
+      "run_status": "failed",
+      "skipped": 0
+    },
+    "theory_fine_grid": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.22146271888527494,
+        "s.worst": 10.740861880724585,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 0.021258392332413095,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.000781118212145,
+        "normal_mse_crossover": 1.7804282308893122,
+        "scale_range_mitigation": 1.5038883193785537,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 4.285097668480011,
+      "rank_train": 3.326478207898217,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "theory_ignore_zero_scale_term": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.22146271888527494,
+        "s.worst": 10.740861880724585,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 0.12266318351439821,
+        "t.out": 0.12121212121212122
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.000781118212145,
+        "normal_mse_crossover": 1.7804282308893122,
+        "scale_range_mitigation": 1.5038883193785537,
+        "theory_decomposition_alignment": -0.5217758139277825
+      },
+      "rank_test": 3.763321854552229,
+      "rank_train": 2.9351463474523802,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "weaker_e8m0_scales": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 1.0,
+        "n.m16/bf": 2.0699210923119034,
+        "n.m8/bf": 3.022170158710016,
+        "r.m8/bf": 4.939792943539245,
+        "s.log2": 1.6769909819638882,
+        "s.worst": 5.729124075147625,
+        "s.zero": 0.0,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 0.22037166406900516,
+        "normal_mse_crossover": -1.0647501189205586,
+        "scale_range_mitigation": 1.0638029485766058,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 0.2194244937250524,
+      "rank_train": -0.6793384486487939,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "weaker_round_up": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.1366639939349856,
+        "n.m8/bf": 1.2370114534519987,
+        "r.m8/bf": 1.4254203198874942,
+        "s.log2": 0.4269150041876143,
+        "s.worst": 2.846037623815351,
+        "s.zero": 0.0,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 0.9535643773208016,
+        "normal_mse_crossover": 1.5605318232660466,
+        "scale_range_mitigation": 1.458201717455723,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 3.972297918042571,
+      "rank_train": 2.9932144699349488,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "weaker_ue4m3_scales": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.5714285714285714,
+        "n.m16/bf": 1.5419400199607982,
+        "n.m8/bf": 2.8028541763113703,
+        "r.m8/bf": 9.217776604638331,
+        "s.log2": 2.6478756945539557,
+        "s.worst": 224.26687869323015,
+        "s.zero": 0.3440994561887255,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 0.0,
+      "rank_train": 0.0,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "weaker_ue4m3_static_shift": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 1.5714422194403443,
+        "s.worst": 153.1944142284197,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 1.000781118212145,
+        "normal_mse_crossover": 1.7804282308893122,
+        "scale_range_mitigation": 0.844980639598277,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 3.626189988699734,
+      "rank_train": 2.580618139797472,
+      "run_status": "ok",
+      "skipped": 0
+    },
+    "weaker_ue5m1_6bit_scales": {
+      "exit": 0,
+      "failures": [],
+      "key_metrics": {
+        "n.inv": 0.0,
+        "n.m16/bf": 1.3318633127319657,
+        "n.m8/bf": 1.6504014711430948,
+        "r.m8/bf": 2.2977536834364756,
+        "s.log2": 1.358352448704595,
+        "s.worst": 143.7826671390274,
+        "s.zero": 0.07438151041666667,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
+      },
+      "per_experiment": {
+        "ideal_distribution_robustness": 0.8440102785859153,
+        "normal_mse_crossover": 1.178244837355359,
+        "scale_range_mitigation": 0.8467052440126277,
+        "theory_decomposition_alignment": 0.0
+      },
+      "rank_test": 2.868960359953902,
+      "rank_train": 2.0603971078750645,
+      "run_status": "ok",
+      "skipped": 0
+    }
+  },
+  "seeds": {
+    "better_combined/11": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.9069103990276,
+        "normal_mse_crossover": 212.21147012606934,
+        "scale_range_mitigation": 3.698467036035472,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 247.1214980260366
+    },
+    "better_combined/22": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.84389365021904,
+        "normal_mse_crossover": 212.31173524911213,
+        "scale_range_mitigation": 3.7079877602661933,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 247.16826712450157
+    },
+    "better_combined/33": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.82902645201793,
+        "normal_mse_crossover": 212.16698127519516,
+        "scale_range_mitigation": 3.689599694165212,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 246.99025788628248
+    },
+    "better_range_bias/11": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.906486316175982,
+        "normal_mse_crossover": 212.1959172306494,
+        "scale_range_mitigation": 3.6973127004109805,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 247.10436671214055
+    },
+    "better_range_bias/22": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.843516580386247,
+        "normal_mse_crossover": 212.2970126465742,
+        "scale_range_mitigation": 3.7064633665186766,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 247.15164305838329
+    },
+    "better_range_bias/33": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.828793078503413,
+        "normal_mse_crossover": 212.15156354140362,
+        "scale_range_mitigation": 3.6877389983778848,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 246.9727460831891
+    },
+    "better_rounding_thresholds/11": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.9069103990276,
+        "normal_mse_crossover": 212.21147012606934,
+        "scale_range_mitigation": 3.6294966932287354,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 247.05252768322987
+    },
+    "better_rounding_thresholds/22": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.84389365021904,
+        "normal_mse_crossover": 212.31173524911213,
+        "scale_range_mitigation": 3.6390868065612327,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 247.09936617079663
+    },
+    "better_rounding_thresholds/33": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 26.82902645201793,
+        "normal_mse_crossover": 212.16698127519516,
+        "scale_range_mitigation": 3.6214552506762607,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 246.92211344279355
+    },
+    "weaker_ue4m3_scales/11": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 25.91503979430767,
+        "normal_mse_crossover": 210.39957276944543,
+        "scale_range_mitigation": 2.1821050774311996,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 242.80136810608852
+    },
+    "weaker_ue4m3_scales/22": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 25.854293411687642,
+        "normal_mse_crossover": 210.5083338051172,
+        "scale_range_mitigation": 2.185907067200333,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 242.85318474890937
+    },
+    "weaker_ue4m3_scales/33": {
+      "per_experiment": {
+        "ideal_distribution_robustness": 25.840667893679058,
+        "normal_mse_crossover": 210.35007844450107,
+        "scale_range_mitigation": 2.1739586891474096,
+        "theory_decomposition_alignment": 4.304650464904205
+      },
+      "rank": 242.66935549223172
+    }
+  },
+  "spreads": {
+    "ideal_distribution_robustness/ue5m3/inversion_rate": 0.3559800037718403,
+    "ideal_distribution_robustness/ue5m3/mean_mse16_over_bf16_scales": 1.0192158854303186,
+    "ideal_distribution_robustness/ue5m3/mean_mse8_over_bf16_scales": 3.1046366018009826,
+    "normal_mse_crossover/ue5m3/inversion_rate": 0.33515552988477765,
+    "normal_mse_crossover/ue5m3/monotonicity_violation_rate": 0.33515552988477765,
+    "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.32816211213156093,
+    "normal_mse_crossover/ue5m3/mse32_over_bf16_scales": 0.17524522018600006,
+    "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.7939991195483759,
+    "scale_range_mitigation/ue5m3/mean_log2_mse_over_bf16": 0.9626385706717595,
+    "scale_range_mitigation/ue5m3/worst_mse_over_bf16": 89.70799276916334,
+    "scale_range_mitigation/ue5m3/zero_scale_block_fraction": 0.13040066671741185,
+    "theory_decomposition_alignment/ue4m3_theory/theory_settings_outside_tolerance": 0.03484603482279206
+  }
+}

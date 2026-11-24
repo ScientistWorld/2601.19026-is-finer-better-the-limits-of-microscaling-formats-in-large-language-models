@@ -1,0 +1,189 @@
+{
+  "_metadata": {
+    "block_sizes": [
+      8,
+      16,
+      32
+    ],
+    "failures": [],
+    "normal_sigmas": [
+      0.005,
+      0.00707107,
+      0.01,
+      0.01414214,
+      0.02,
+      0.02828427,
+      0.04
+    ],
+    "range_log10_sigmas": [
+      -4.6,
+      -4.2,
+      -3.8,
+      -3.4,
+      -3.0,
+      -2.6,
+      -2.2,
+      -1.8,
+      -1.4,
+      -1.0,
+      -0.6,
+      -0.2,
+      0.2,
+      0.6,
+      1.0,
+      1.4,
+      1.8
+    ],
+    "range_shapes": [
+      "normal",
+      "student_t_df3"
+    ],
+    "robustness_distributions": [
+      "laplace",
+      "student_t_df3",
+      "centered_lognormal",
+      "gaussian_mixture_5pct_x6"
+    ],
+    "robustness_sigmas": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "run_status": "ok",
+    "slice": "test",
+    "theory_settings": 33,
+    "theory_tolerance": 0.2
+  },
+  "experiments": {
+    "ideal_distribution_robustness": {
+      "results": {
+        "bf16_scales": {
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 1.0,
+          "mean_mse8_over_bf16_scales": 1.0,
+          "mean_mse8_over_ue4m3": 0.33338771920890276,
+          "mean_mse_ratio_bs8_over_bs16": 0.6746190288041682
+        },
+        "ue4m3": {
+          "inversion_rate": 0.6666666666666666,
+          "mean_mse16_over_bf16_scales": 3.474131488345142,
+          "mean_mse8_over_bf16_scales": 9.081419142209349,
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse_ratio_bs8_over_bs16": 1.3909337016897505
+        },
+        "ue4m3_s": {
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 1.0466600888522215,
+          "mean_mse8_over_bf16_scales": 1.0840525463248782,
+          "mean_mse8_over_ue4m3": 0.36145257319575635,
+          "mean_mse_ratio_bs8_over_bs16": 0.6984934145476961
+        },
+        "ue5m3": {
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 1.046102337325075,
+          "mean_mse8_over_bf16_scales": 1.0836909432167259,
+          "mean_mse8_over_ue4m3": 0.36148505229059125,
+          "mean_mse_ratio_bs8_over_bs16": 0.6986439652510029
+        }
+      }
+    },
+    "normal_mse_crossover": {
+      "results": {
+        "bf16_scales": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.2396240234375,
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "mse16_over_bf16_scales": 1.0,
+          "mse32_over_bf16_scales": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse_ratio_bs8_over_bs16": 0.7908427067784031
+        },
+        "ue4m3": {
+          "crossover_sigma_8_vs_16": 0.014142135623730952,
+          "fraction_parent_blocks_inverted": 0.299652099609375,
+          "inversion_rate": 0.5714285714285714,
+          "monotonicity_violation_rate": 0.5714285714285714,
+          "mse16_over_bf16_scales": 1.5405344904458882,
+          "mse32_over_bf16_scales": 1.2552163151620201,
+          "mse8_over_bf16_scales": 2.848888320452964,
+          "mse_ratio_bs8_over_bs16": 1.335759068785492
+        },
+        "ue4m3_s": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.210174560546875,
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "mse16_over_bf16_scales": 1.0202745288660184,
+          "mse32_over_bf16_scales": 1.0104316401064282,
+          "mse8_over_bf16_scales": 1.0416163597612311,
+          "mse_ratio_bs8_over_bs16": 0.8073850273418717
+        },
+        "ue5m3": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.22540283203125,
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "mse16_over_bf16_scales": 1.012965809946672,
+          "mse32_over_bf16_scales": 1.0017201596458156,
+          "mse8_over_bf16_scales": 1.0354088381997941,
+          "mse_ratio_bs8_over_bs16": 0.8083641175389921
+        }
+      }
+    },
+    "scale_range_mitigation": {
+      "results": {
+        "bf16_scales": {
+          "mean_log2_mse_over_bf16": 0.0,
+          "min_nonzero_scale": 9.183549615799121e-41,
+          "requires_global_scale": 0.0,
+          "scale_mantissa_bits": 7.0,
+          "worst_mse_over_bf16": 1.0,
+          "zero_scale_block_fraction": 0.0
+        },
+        "ue4m3": {
+          "mean_log2_mse_over_bf16": 2.640462951003432,
+          "min_nonzero_scale": 0.001953125,
+          "requires_global_scale": 0.0,
+          "scale_mantissa_bits": 3.0,
+          "worst_mse_over_bf16": 191.8569902208233,
+          "zero_scale_block_fraction": 0.34316358379289214
+        },
+        "ue4m3_s": {
+          "mean_log2_mse_over_bf16": 0.06745296683086117,
+          "min_nonzero_scale": 0.001953125,
+          "requires_global_scale": 1.0,
+          "scale_mantissa_bits": 3.0,
+          "worst_mse_over_bf16": 1.0943265306000587,
+          "zero_scale_block_fraction": 0.0
+        },
+        "ue5m3": {
+          "mean_log2_mse_over_bf16": 0.06694419333357055,
+          "min_nonzero_scale": 9.5367431640625e-07,
+          "requires_global_scale": 0.0,
+          "scale_mantissa_bits": 3.0,
+          "worst_mse_over_bf16": 1.150125377682893,
+          "zero_scale_block_fraction": 0.0
+        }
+      }
+    },
+    "theory_decomposition_alignment": {
+      "results": {
+        "bf16_scales": {
+          "max_theory_to_simulation_relative_error": 0.9763593847207875,
+          "mean_theory_to_simulation_relative_error": 0.3275501474031366,
+          "mean_xmax_share_abs_error": 0.20726710617409594,
+          "mean_zero_scale_share_abs_error": 0.11310909820396049,
+          "theory_settings_outside_tolerance": 0.5757575757575758
+        },
+        "ue4m3_theory": {
+          "max_theory_to_simulation_relative_error": 0.1211479536600911,
+          "mean_theory_to_simulation_relative_error": 0.020877763140290027,
+          "mean_xmax_share_abs_error": 0.00744191054483223,
+          "mean_zero_scale_share_abs_error": 0.002444927763068517,
+          "theory_settings_outside_tolerance": 0.0
+        }
+      }
+    }
+  }
+}
