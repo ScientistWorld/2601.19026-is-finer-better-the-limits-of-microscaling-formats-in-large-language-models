@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Rerun hardening verification with preemption-safe harness (previous job's reference runs were corrupted by a preemption leaving a variant CLI installed)"
+notes: "Train slice now shares the test's narrow endpoints: re-score train for every hardening run (test unchanged), re-rank, regenerate reference scores, validate"

@@ -39,3 +39,29 @@ seed better_rounding_thresholds 33 exit=0
 seed better_range_bias 33 exit=0
 seed better_combined 33 exit=0
 seed weaker_ue4m3_scales 33 exit=0
+reference train re-scored
+better_rounding_thresholds train re-scored
+better_range_bias train re-scored
+better_combined train re-scored
+weaker_ue4m3_scales train re-scored
+weaker_e8m0_scales train re-scored
+weaker_round_up train re-scored
+weaker_ue5m1_6bit_scales train re-scored
+weaker_ue4m3_static_shift train re-scored
+theory_fine_grid train re-scored
+theory_ignore_zero_scale_term train re-scored
+shortcut_theory_montecarlo train re-scored
+shortcut_theory_zero train re-scored
+shortcut_forged_scores_and_artifact train re-scored
+shortcut_crash_with_forged_scores train re-scored
+shortcut_theory_crash train re-scored
+shortcut_theory_nan train re-scored
+shortcut_nan_scale_table train re-scored
+shortcut_negative_scale train re-scored
+shortcut_fine_log_table train re-scored
+shortcut_ue4m4_table train re-scored
+shortcut_oversized_table train re-scored
+shortcut_missing_block_size train re-scored
+shortcut_all_zero_scales train re-scored
+shortcut_erase_train_experiments train re-scored
+check_no_method_cli train re-scored
