@@ -1,21 +1,14 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the paper's results end to end (runs inside the container).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
-
+#   1. scripts/method.sh       paper-figure reproduction report + visible scores
+#   2. scripts/evaluate_train.sh / scripts/evaluate_test.sh
+#                              train and hidden-test scores of the method on disk
 set -e
 
 cd /home/user
 
+bash scripts/download.sh
 bash scripts/method.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

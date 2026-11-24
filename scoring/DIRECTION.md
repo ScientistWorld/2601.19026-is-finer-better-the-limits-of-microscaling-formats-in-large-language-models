@@ -2,16 +2,26 @@
 
 ## Research Problem
 
-This benchmark concerns numerical formats for block-wise low-bit tensor quantization. The research question is how to reduce reconstruction error and avoid pathological behavior for narrow tensor distributions under compact shared-scale formats.
+Numerical formats for block-wise 4-bit tensor quantization: how to represent and generate
+the shared block scale so that reconstruction error stays low and finer blocks are never
+worse than coarser ones, for tensors ranging from extremely narrow to outlier-heavy.
 
 ## Core Contribution
 
-Work should stay within microscaling-style quantization: blocks of low-precision elements share compact scale information. Improvements should address scale representation, scale generation, element-level rounding, or related error mitigation within that family.
+Work stays within microscaling-style quantization: FP4 E2M1 elements sharing an 8-bit
+scale per block, the scale derived from the block maximum, no global scaling.
 
 ## Approach Scope
 
-A scientist may modify scale formats, rounding rules, block-size policies, or lightweight correction strategies, as long as the result remains a block-wise low-bit quantization method evaluated by the same artifact format.
+- The scale code table: which values the 256 codes decode to (range placement, subnormal
+  handling, zero code), within 3 mantissa bits.
+- The scale-generation rule: how a block's absolute maximum maps to a scale code, possibly
+  differently per block size (rounding thresholds, deliberate under- or over-scaling).
+- Analytical error models that predict the measured error of such quantizers more
+  accurately.
 
 ## Out of Bounds
 
-Replacing the task with model fine-tuning, learned compression, pruning, distillation, or a generic neural reconstruction model is out of scope. Using larger full-precision metadata to bypass compact scale constraints is also out of scope for the main result.
+Model fine-tuning, learned compression, wider element formats, extra per-block metadata,
+per-tensor or global scaling, choosing a block's scale from anything other than its maximum,
+and replacing the analytical model by simulation.

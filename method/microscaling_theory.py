@@ -155,9 +155,36 @@ def quantized_scale_theory_mse(
 
     if not scale_format.quantized:
         raise ValueError("the Appendix F decomposition applies to quantized scale formats")
+    return quantized_scale_theory_mse_from_levels(
+        sigma,
+        block_size,
+        scale_format.levels,
+        name=scale_format.name,
+        probability_cutoff=probability_cutoff,
+        grid_points=grid_points,
+    )
 
-    levels = scale_format.levels
-    edges = _scale_edges(scale_format)
+
+def quantized_scale_theory_mse_from_levels(
+    sigma: float,
+    block_size: int,
+    positive_levels,
+    *,
+    name: str = "custom",
+    probability_cutoff: float = 1e-13,
+    grid_points: int = 65,
+) -> TheoryContributions:
+    """Appendix F decomposition for an arbitrary sorted set of positive scale levels.
+
+    `positive_levels` are the nonzero representable scale values; the zero scale
+    bin [0, levels[0]/2) is handled by the zero-scale term (eq. 9).
+    """
+
+    levels = np.unique(np.asarray(positive_levels, dtype=np.float64))
+    levels = levels[levels > 0.0]
+    if levels.size == 0:
+        raise ValueError("need at least one positive scale level")
+    edges = np.concatenate(([levels[0] / 2.0], (levels[1:] + levels[:-1]) / 2.0, [np.inf]))
     not_xmax = 0.0
     xmax = 0.0
 
@@ -183,7 +210,7 @@ def quantized_scale_theory_mse(
     return TheoryContributions(
         sigma=sigma,
         block_size=block_size,
-        scale_format=scale_format.name,
+        scale_format=name,
         not_xmax=float(not_xmax),
         xmax=float(xmax),
         zero_scale=float(zero_scale),

@@ -1,161 +1,170 @@
 {
   "experiments": {
     "normal_mse_crossover": {
-      "description": "Synthetic Normal tensor FP4 microscaling MSE crossover. The paper reports that UE4M3 scales invert the expected block-size trend near sigma=2e-2, while BF16/non-quantized scales remain monotonic and UE5M3 mitigates the scale-range failure.",
-      "weight": 0.4,
-      "primary_metric": "mse_ratio_bs8_over_bs16",
+      "description": "Narrow zero-mean Normal tensors (sigma 0.005-0.04, the regime of LLM weights where the paper finds the block-size inversion), block sizes 8/16/32. The quantizer is run by the evaluator on tensors it draws itself; MSE is reported relative to the BF16-scale reference computed on the same tensors. The paper reports that UE4M3 scales make block size 8 worse than 16 below sigma ~2e-2, while BF16 scales stay monotonic and UE5M3 removes the inversion.",
+      "weight": 0.35,
+      "primary_metric": "mse8_over_bf16_scales",
       "metrics": {
-        "crossover_sigma_8_vs_16": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest evaluated sigma where block size 8 has higher MSE than block size 16."},
-        "mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -1.0, "description": "Relative reconstruction error of finer blocks versus coarser blocks at the slice's primary sigma."},
-        "mse8_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.6, "description": "Absolute block-size-8 MSE relative to the non-quantized BF16-scale reference at the same sigma."},
-        "mse16_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.4, "description": "Absolute block-size-16 MSE relative to the non-quantized BF16-scale reference at the same sigma."},
-        "fraction_parent_blocks_inverted": {"higher_is_better": false, "coefficient": 0.0, "description": "Global artifact diagnostic for parent blocks where finer block-size quantization has higher error; reported for context rather than ranking because it is not independently split."},
-        "monotonicity_violations": {"higher_is_better": false, "coefficient": -0.5, "description": "Count of adjacent block-size comparisons that violate the expected monotonic MSE trend."},
-        "inversion_present": {"higher_is_better": false, "coefficient": -1.0, "description": "Binary indicator that the slice's primary sigma has higher MSE at block size 8 than block size 16."}
+        "mse8_over_bf16_scales": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over the sigma grid of block-size-8 MSE divided by the BF16-scale block-size-8 MSE on the same tensor."},
+        "mse16_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.6, "description": "Same for block size 16."},
+        "mse32_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.4, "description": "Same for block size 32."},
+        "inversion_rate": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of sigma settings where block size 8 has higher MSE than block size 16."},
+        "monotonicity_violation_rate": {"higher_is_better": false, "coefficient": -0.3, "description": "Fraction of adjacent block-size pairs (8 vs 16, 16 vs 32) over the sigma grid where the finer block has higher MSE."},
+        "crossover_sigma_8_vs_16": {"higher_is_better": false, "coefficient": 0.0, "description": "Largest sigma in the grid where block size 8 is worse than 16 (0 if none). Reported, not ranked (duplicates inversion_rate)."},
+        "mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean block-size-8 / block-size-16 MSE ratio. Reported, not ranked: it can be lowered by making block size 16 worse."},
+        "fraction_parent_blocks_inverted": {"higher_is_better": false, "coefficient": 0.0, "description": "At sigma ~1e-2, fraction of 16-element parent blocks whose MSE is higher when quantized as two 8-element blocks. Reported, not ranked (the paper's 25% was measured on an LLM weight)."}
       },
       "results": {
         "bf16_scales": {
           "type": "baseline",
-          "crossover_sigma_8_vs_16": 0.0,
-          "mse_ratio_bs8_over_bs16": 1.0,
           "mse8_over_bf16_scales": 1.0,
           "mse16_over_bf16_scales": 1.0,
-          "fraction_parent_blocks_inverted": 0.0,
-          "monotonicity_violations": 0.0,
-          "inversion_present": 0.0
+          "mse32_over_bf16_scales": 1.0,
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "crossover_sigma_8_vs_16": 0.0
         },
         "ue4m3": {
           "type": "baseline",
           "crossover_sigma_8_vs_16": 0.02,
-          "mse_ratio_bs8_over_bs16": 1.0,
-          "mse8_over_bf16_scales": 1.0,
-          "mse16_over_bf16_scales": 1.0,
-          "fraction_parent_blocks_inverted": 0.25,
-          "monotonicity_violations": 1.0,
-          "inversion_present": 1.0
+          "fraction_parent_blocks_inverted": 0.25
         },
         "ue4m3_s": {
-          "type": "baseline",
-          "crossover_sigma_8_vs_16": 0.0,
-          "mse_ratio_bs8_over_bs16": 1.0,
-          "mse8_over_bf16_scales": 1.0,
-          "mse16_over_bf16_scales": 1.0,
-          "fraction_parent_blocks_inverted": 0.0,
-          "monotonicity_violations": 0.0,
-          "inversion_present": 0.0
+          "type": "baseline"
         },
         "ue5m3": {
           "type": "proposed",
-          "crossover_sigma_8_vs_16": 0.0,
-          "mse_ratio_bs8_over_bs16": 1.0,
           "mse8_over_bf16_scales": 1.0,
           "mse16_over_bf16_scales": 1.0,
-          "fraction_parent_blocks_inverted": 0.0,
-          "monotonicity_violations": 0.0,
-          "inversion_present": 0.0
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "crossover_sigma_8_vs_16": 0.0
         }
+      },
+      "_paper_reported": {
+        "note": "The paper's numbers are on LLMs (perplexity, real weight tensors), not on this synthetic scale. ue5m3 mse ratios of 1.0 are the anchors earlier iterations recorded for the claim that UE5M3 behaves like unquantized/globally scaled scales; they are not measured numbers in the paper.",
+        "ue4m3_crossover_sigma_bs8_vs_bs16": 0.02,
+        "ue4m3_fraction_parent_blocks_inverted_granite_query_weight": 0.25,
+        "table1_granite_3.3_8b_wikitext_ppl_bs8": {"bf16": 4.72, "ue4m3": 7.43, "ue4m3_s": 5.39, "ue5m3": 5.04},
+        "table1_llama_3.1_8b_wikitext_ppl_bs8": {"bf16": 6.24, "ue4m3": 7.23, "ue4m3_s": 6.76, "ue5m3": 6.79},
+        "table1_bamba_9b_v2_wikitext_ppl_bs8": {"bf16": 6.21, "ue4m3": 21.25, "ue4m3_s": 6.53, "ue5m3": 6.53},
+        "previous_iteration_metric_inversion_present_at_primary_sigma": {"bf16_scales": 0.0, "ue4m3": 1.0, "ue4m3_s": 0.0, "ue5m3": 0.0}
       }
     },
     "ideal_distribution_robustness": {
-      "description": "Additional ideal-distribution reproduction of the paper's Fig. 3(b) claim: several narrow synthetic distributions show qualitatively similar block-size behavior under UE4M3, while the proposed UE5M3 scale range reduces the anomaly.",
+      "description": "Narrow non-Normal tensors (heavy-tailed, skewed and outlier-mixture shapes, sigma 0.005-0.03), block sizes 8/16. Train and test use different distribution families, so a quantizer tuned to the visible shapes is checked on held-out ones. Paper Fig. 3(b): all ideal distributions follow qualitatively the same trend, with some scatter around the Normal curve.",
       "weight": 0.2,
-      "primary_metric": "mean_mse_ratio_bs8_over_bs16",
+      "primary_metric": "mean_mse8_over_bf16_scales",
       "metrics": {
-        "distributions_tested": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of fixed robustness distributions scored by the slice; enforced as coverage rather than ranking signal."},
-        "inversion_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of robustness distributions where block size 8 has higher MSE than block size 16."},
-        "mean_mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": -0.8, "description": "Mean finer-versus-coarser block MSE ratio across the slice's robustness distributions."},
-        "mean_mse8_over_ue4m3": {"higher_is_better": false, "coefficient": -0.6, "description": "Mean block-size-8 MSE relative to the UE4M3 baseline across robustness distributions."},
-        "mean_mse8_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.6, "description": "Mean block-size-8 MSE relative to the non-quantized BF16-scale reference across robustness distributions."},
-        "mean_mse16_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.4, "description": "Mean block-size-16 MSE relative to the non-quantized BF16-scale reference across robustness distributions."}
+        "mean_mse8_over_bf16_scales": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over distributions and sigmas of block-size-8 MSE / BF16-scale block-size-8 MSE."},
+        "mean_mse16_over_bf16_scales": {"higher_is_better": false, "coefficient": -0.6, "description": "Same for block size 16."},
+        "inversion_rate": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of (distribution, sigma) settings where block size 8 has higher MSE than block size 16."},
+        "mean_mse8_over_ue4m3": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean block-size-8 MSE relative to the UE4M3 baseline. Reported, not ranked (redundant with the BF16-relative metric)."},
+        "mean_mse_ratio_bs8_over_bs16": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean block-size-8 / block-size-16 MSE ratio. Reported, not ranked."}
       },
       "results": {
         "bf16_scales": {
           "type": "baseline",
-          "distributions_tested": 5.0,
-          "inversion_rate": 0.0,
-          "mean_mse_ratio_bs8_over_bs16": 1.0,
-          "mean_mse8_over_ue4m3": 1.0,
           "mean_mse8_over_bf16_scales": 1.0,
-          "mean_mse16_over_bf16_scales": 1.0
+          "mean_mse16_over_bf16_scales": 1.0,
+          "inversion_rate": 0.0
         },
         "ue4m3": {
-          "type": "baseline",
-          "distributions_tested": 5.0,
-          "inversion_rate": 1.0,
-          "mean_mse_ratio_bs8_over_bs16": 1.0,
-          "mean_mse8_over_ue4m3": 1.0,
-          "mean_mse8_over_bf16_scales": 1.0,
-          "mean_mse16_over_bf16_scales": 1.0
+          "type": "baseline"
+        },
+        "ue4m3_s": {
+          "type": "baseline"
         },
         "ue5m3": {
           "type": "proposed",
-          "distributions_tested": 5.0,
-          "inversion_rate": 0.0,
-          "mean_mse_ratio_bs8_over_bs16": 1.0,
-          "mean_mse8_over_ue4m3": 1.0,
           "mean_mse8_over_bf16_scales": 1.0,
-          "mean_mse16_over_bf16_scales": 1.0
+          "mean_mse16_over_bf16_scales": 1.0,
+          "inversion_rate": 0.0
         }
-      }
-    },
-    "theory_decomposition_alignment": {
-      "description": "Secondary theoretical-framework target. The paper reports near-exact agreement between analytical MSE estimates and Normal-distribution simulations, and decomposes quantized-scale error into non-maximum element, maximum-element, and zero-scale contributions.",
-      "weight": 0.2,
-      "primary_metric": "mean_theory_to_simulation_relative_error",
-      "metrics": {
-        "settings_tested": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of fixed theory settings scored by the slice; enforced as coverage rather than ranking signal."},
-        "mean_theory_to_simulation_relative_error": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean relative error between the analytical MSE estimate and direct simulation."},
-        "max_zero_scale_share": {"higher_is_better": true, "coefficient": 0.3, "description": "Largest share of theoretical error attributed to all-zero scale quantization."},
-        "mean_xmax_share_gap_bs8_minus_bs16": {"higher_is_better": true, "coefficient": 0.3, "description": "Mean increase in maximum-element scale-quantization contribution for block size 8 versus 16."},
-        "mean_theory_mse_ratio_bs8_over_bs16": {"higher_is_better": true, "coefficient": 0.2, "description": "Mean theoretical MSE ratio showing whether the analytical model predicts the inversion trend."}
       },
-      "results": {
-        "ue4m3_theory": {
-          "type": "proposed",
-          "settings_tested": 8.0,
-          "mean_theory_to_simulation_relative_error": 0.0,
-          "max_zero_scale_share": 1.0,
-          "mean_xmax_share_gap_bs8_minus_bs16": 0.0,
-          "mean_theory_mse_ratio_bs8_over_bs16": 1.0
-        }
+      "_paper_reported": {
+        "note": "Fig. 3(b) and App. D are qualitative: every distribution shows the same narrow-distribution trend under UE4M3, with scatter. ue5m3 anchors of 1.0 were recorded by earlier iterations, not measured in the paper."
       }
     },
     "scale_range_mitigation": {
-      "description": "Scale-format constraint and mitigation target. UE5M3 keeps 8 scale bits and 3 mantissa bits like UE4M3, but extends the minimum nonzero scale from 2^-9 to 2^-17 without requiring global per-tensor scaling.",
-      "weight": 0.2,
-      "primary_metric": "scale_floor_over_primary_sigma",
+      "description": "Dynamic-range stress test: Normal and Student-t(3) tensors with sigma spanning 2.5e-5 to 1e2 (ultra-narrow weights up to outlier-heavy activations), block sizes 8/16. Measures how often a block's scale underflows to zero and how far the MSE falls behind BF16 scales across the range. The paper's mechanism: UE4M3's smallest scale 2^-9 zeroes out narrow blocks; UE5M3 lowers it to 2^-17 with the same 8 bits and 3 mantissa bits and no per-tensor scaling.",
+      "weight": 0.3,
+      "primary_metric": "zero_scale_block_fraction",
       "metrics": {
-        "min_nonzero_scale": {"higher_is_better": false, "coefficient": -1.0, "description": "Smallest positive representable scale value; lower values reduce narrow-distribution underflow."},
-        "scale_floor_over_primary_sigma": {"higher_is_better": false, "coefficient": -1.0, "description": "Smallest positive representable scale normalized by the slice's primary Normal-distribution sigma; lower values mean less underflow pressure at that operating point."},
-        "scale_bits": {"higher_is_better": false, "coefficient": -0.2, "description": "Total scale storage width, penalizing mitigations that use larger scale formats."},
-        "scale_mantissa_bits": {"higher_is_better": false, "coefficient": -0.2, "description": "Scale mantissa precision, used as a machine-independent proxy for multiplier cost."},
-        "requires_global_scale": {"higher_is_better": false, "coefficient": -0.5, "description": "Indicator that the method depends on an additional global per-tensor scaling correction."}
+        "zero_scale_block_fraction": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of nonzero blocks whose scale decodes to 0 (every element lost), over all settings."},
+        "mean_log2_mse_over_bf16": {"higher_is_better": false, "coefficient": -1.0, "description": "Mean over (shape, sigma, block size) of log2(MSE / BF16-scale MSE on the same tensor)."},
+        "worst_mse_over_bf16": {"higher_is_better": false, "coefficient": -0.5, "description": "Largest MSE / BF16-scale MSE ratio over the settings."},
+        "min_nonzero_scale": {"higher_is_better": false, "coefficient": 0.0, "description": "Smallest positive decodable scale, read from the quantizer's scale table. Reported, not ranked."},
+        "scale_mantissa_bits": {"higher_is_better": false, "coefficient": 0.0, "description": "Mantissa bits the scale table needs (constraint: at most 3). Reported, not ranked."},
+        "requires_global_scale": {"higher_is_better": false, "coefficient": 0.0, "description": "1 if the row uses a dynamic per-tensor scale (only the UE4M3-S baseline; a quantizer spec cannot express one). Reported, not ranked."}
       },
       "results": {
+        "bf16_scales": {
+          "type": "baseline",
+          "zero_scale_block_fraction": 0.0,
+          "mean_log2_mse_over_bf16": 0.0,
+          "worst_mse_over_bf16": 1.0,
+          "min_nonzero_scale": 9.183549615799121e-41,
+          "scale_mantissa_bits": 7.0,
+          "requires_global_scale": 0.0
+        },
         "ue4m3": {
           "type": "baseline",
           "min_nonzero_scale": 0.001953125,
-          "scale_floor_over_primary_sigma": 0.1953125,
-          "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0,
           "requires_global_scale": 0.0
         },
         "ue4m3_s": {
           "type": "baseline",
           "min_nonzero_scale": 0.001953125,
-          "scale_floor_over_primary_sigma": 0.1953125,
-          "scale_bits": 8.0,
           "scale_mantissa_bits": 3.0,
           "requires_global_scale": 1.0
         },
         "ue5m3": {
           "type": "proposed",
-          "min_nonzero_scale": 0.00000762939453125,
-          "scale_floor_over_primary_sigma": 0.000762939453125,
-          "scale_bits": 8.0,
+          "zero_scale_block_fraction": 0.0,
+          "min_nonzero_scale": 7.62939453125e-06,
           "scale_mantissa_bits": 3.0,
           "requires_global_scale": 0.0
         }
+      },
+      "_paper_reported": {
+        "ue4m3_min_nonzero_scale": 0.001953125,
+        "ue5m3_min_nonzero_scale": 7.62939453125e-06,
+        "scale_bits": 8,
+        "scale_mantissa_bits": 3,
+        "ue5m3_requires_global_scale": 0,
+        "ue5m3_pe_area_overhead_vs_ue4m3": 0.005,
+        "ue5m3_critical_path_increase_ps": 4,
+        "previous_iteration_metric_scale_floor_over_primary_sigma": {"ue4m3": 0.1953125, "ue5m3": 0.000762939453125}
+      }
+    },
+    "theory_decomposition_alignment": {
+      "description": "The analytical MSE framework (Sec. 4, App. F) predicts the expected MSE of FP4 microscaling on N(0, sigma^2) tensors for given scale levels and block size, split into non-maximum-element, maximum-element and zero-scale errors. The evaluator gives settings (UE4M3 and UE5M3 scales, block sizes 8/16/32, sigma across the inversion regime) and simulates them only after the predictions are written. Ranked only as a tolerance check: a prediction of a quantity the method could also simulate cannot be ranked on raw accuracy.",
+      "weight": 0.15,
+      "primary_metric": "theory_settings_outside_tolerance",
+      "metrics": {
+        "theory_settings_outside_tolerance": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of settings where |predicted - simulated| / simulated MSE exceeds 0.20."},
+        "mean_theory_to_simulation_relative_error": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean relative error of the predicted MSE. Reported, not ranked."},
+        "max_theory_to_simulation_relative_error": {"higher_is_better": false, "coefficient": 0.0, "description": "Largest relative error of the predicted MSE. Reported, not ranked."},
+        "mean_xmax_share_abs_error": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean absolute error of the predicted share of MSE from each block's maximum element, against the share measured in simulation. Reported, not ranked."},
+        "mean_zero_scale_share_abs_error": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean absolute error of the predicted share of MSE from zero-scale blocks. Reported, not ranked."}
+      },
+      "results": {
+        "bf16_scales": {
+          "type": "baseline"
+        },
+        "ue4m3_theory": {
+          "type": "proposed",
+          "theory_settings_outside_tolerance": 0.0,
+          "mean_theory_to_simulation_relative_error": 0.0
+        }
+      },
+      "_paper_reported": {
+        "note": "The paper reports chi-square agreement between theory and Normal-distribution simulation; 0.0 relative error above is the earlier iterations' anchor for 'perfect agreement'.",
+        "chi2_ue4m3_scales": 4e-08,
+        "chi2_unquantized_scales": 2e-09,
+        "chi2_int4_elements_ue4m3_scales": 1.3e-06
       }
     }
   }

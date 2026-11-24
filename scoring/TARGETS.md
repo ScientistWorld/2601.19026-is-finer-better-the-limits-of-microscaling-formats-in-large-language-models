@@ -1,33 +1,33 @@
 # Evaluation Targets
 
+All targets are computed by `bash scripts/evaluate_train.sh` (visible slice, also
+`bash scripts/evaluate.sh`) and the hidden `bash scripts/evaluate_test.sh`; rows are the
+method slots `ue5m3` (quantizer) and `ue4m3_theory` (analytical model) plus baselines
+computed by the evaluator. Lower is better for every metric below.
+
 ## Primary: normal_mse_crossover
 
-Tests whether a candidate quantization system avoids narrow-distribution block-size inversion.
-- **Metric**: `inversion_present` (lower is better)
-- **Metric**: `mse_ratio_bs8_over_bs16` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`
+Reconstruction error on narrow Normal tensors and absence of block-size inversion.
+- **Metric**: `mse8_over_bf16_scales` (primary), `mse16_over_bf16_scales`, `mse32_over_bf16_scales`
+- **Metric**: `inversion_rate`, `monotonicity_violation_rate`
+- Reported only: `crossover_sigma_8_vs_16`, `mse_ratio_bs8_over_bs16`, `fraction_parent_blocks_inverted`
 
-## Constraint: scale_range_mitigation
+## Constraint and range: scale_range_mitigation
 
-Tests whether the improvement is achieved within compact scale-format constraints, rather than by using a larger or more expensive scale representation.
-- **Metric**: `scale_floor_over_primary_sigma` (lower is better)
-- **Metric**: `scale_bits` (lower is better)
-- **Metric**: `scale_mantissa_bits` (lower is better)
-- **Metric**: `requires_global_scale` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`
+Whether the compact scale covers tensors from extremely narrow to outlier-heavy without
+underflow, within the hard format constraints (at most 256 scale codes, at most 3 mantissa
+bits, scale from block maximum only, no global scale; a violation fails the run).
+- **Metric**: `zero_scale_block_fraction` (primary), `mean_log2_mse_over_bf16`, `worst_mse_over_bf16`
+- Reported only: `min_nonzero_scale`, `scale_mantissa_bits`, `requires_global_scale`
 
-## Additional Setting: ideal_distribution_robustness
+## Additional setting: ideal_distribution_robustness
 
-Tests whether the narrow-distribution anomaly and the candidate's mitigation behavior persist beyond a single Normal distribution.
-- **Metric**: `inversion_rate` (lower is better for candidate methods)
-- **Metric**: `mean_mse_ratio_bs8_over_bs16` (lower is better)
-- **Metric**: `mean_mse8_over_ue4m3` (lower is better)
-- **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`
+Reconstruction error and inversion on narrow non-Normal tensors, held-out shapes on the test slice.
+- **Metric**: `mean_mse8_over_bf16_scales` (primary), `mean_mse16_over_bf16_scales`, `inversion_rate`
+- Reported only: `mean_mse8_over_ue4m3`, `mean_mse_ratio_bs8_over_bs16`
 
-## Secondary Claim: theory_decomposition_alignment
+## Secondary claim: theory_decomposition_alignment
 
-Tests whether an analytical MSE decomposition agrees with direct Normal-tensor simulation and exposes the expected error sources.
-- **Metric**: `mean_theory_to_simulation_relative_error` (lower is better)
-- **Metric**: `max_zero_scale_share` (higher confirms zero-scale dominance at ultra-narrow settings)
-- **Metric**: `mean_xmax_share_gap_bs8_minus_bs16` (higher confirms maximum-element scale error grows at finer blocks)
-- **Run**: `bash scripts/evaluate.sh outputs/microscaling_results.json`
+Analytical MSE predictions against the evaluator's simulation of the same settings.
+- **Metric**: `theory_settings_outside_tolerance` (primary; relative error above 0.20)
+- Reported only: `mean_theory_to_simulation_relative_error`, `max_theory_to_simulation_relative_error`, `mean_xmax_share_abs_error`, `mean_zero_scale_share_abs_error`

@@ -138,3 +138,44 @@ def per_parent_block_mse(original: np.ndarray, dequantized: np.ndarray, parent_b
     x = original[:usable].reshape(-1, parent_block)
     y = dequantized[:usable].reshape(-1, parent_block)
     return np.mean((x - y) ** 2, axis=1)
+
+
+# --- Declarative quantizer spec (the interface the evaluators call) ---------
+#
+# A microscaling quantizer in the paper's formulation is fully described by
+#   * the scale code table: the decoded value of every 8-bit scale code, and
+#   * the scale-generation rule s = Q_scale(x_max / C): a fixed mapping from a
+#     block's absolute maximum to a scale code (per block size).
+# Elements are then rounded to the nearest FP4 E2M1 level of x / s.
+
+
+def scale_code_table(scale_format: ScaleFormat) -> np.ndarray:
+    """Decoded value of every scale code: 0 followed by the distinct positive levels."""
+
+    if not scale_format.quantized:
+        raise ValueError("an unquantized scale has no code table")
+    return np.concatenate(([0.0], np.unique(scale_format.levels)))
+
+
+def round_to_nearest_rule(table: np.ndarray, elem_max: float = FP4_E2M1_MAX) -> dict:
+    """Absmax -> code rule equivalent to round-to-nearest of absmax / elem_max.
+
+    A block with absmax a gets code k = codes[searchsorted(breakpoints, a, 'left')],
+    so a block exactly on a midpoint takes the lower code, as `_nearest_levels` does.
+    """
+
+    table = np.asarray(table, dtype=np.float64)
+    breakpoints = elem_max * (table[1:] + table[:-1]) / 2.0
+    return {
+        "breakpoints": [float(b) for b in breakpoints],
+        "codes": list(range(len(table))),
+    }
+
+
+def quantizer_spec(scale_format: ScaleFormat, block_sizes=(2, 4, 8, 16, 32, 64, 128, 256)) -> dict:
+    table = scale_code_table(scale_format)
+    rule = round_to_nearest_rule(table)
+    return {
+        "scale_table": [float(v) for v in table],
+        "scale_rule": {str(bs): rule for bs in block_sizes},
+    }

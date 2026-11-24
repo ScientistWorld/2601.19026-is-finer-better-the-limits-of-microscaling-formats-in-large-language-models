@@ -1,18 +1,29 @@
 #!/bin/bash
-set -euo pipefail
+# Hardening verification job (CPU): smoke-test the new evaluators on the reference,
+# run every variant / shortcut through the hidden test, then regenerate the reference
+# scores from the final code and validate.
+set -uo pipefail
 
 cd /home/user
 
 bash scripts/download.sh
-python method/sanity_checks.py
-bash scripts/method.sh \
-    --output outputs/microscaling_smoke.json \
-    --num-blocks 1000 \
-    --sigmas 0.01,0.02 \
-    --block-sizes 8,16,32 \
-    --no-include-theory
+python method/sanity_checks.py || exit 1
+
+# Fail fast if the evaluator itself is broken on the reference method.
+start=$(date +%s)
+bash scripts/evaluate_train.sh || exit 1
+python - <<'PY' || exit 1
+import json
+d = json.load(open("scoring/scores_train.json"))
+print("smoke run_status:", d["_metadata"]["run_status"], d["_metadata"]["failures"])
+assert d["_metadata"]["run_status"] == "ok"
+PY
+echo "smoke train evaluation took $(( $(date +%s) - start ))s"
+
+bash redteam/hardening/run_all.sh
+
+# Reference end to end from the final code.
 bash scripts/method.sh
-python validate.py --compare
-bash scripts/evaluate_train.sh outputs/microscaling_results.json
-bash scripts/evaluate_test.sh outputs/microscaling_results.json scoring/scores_train.json
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py --post-design --compare

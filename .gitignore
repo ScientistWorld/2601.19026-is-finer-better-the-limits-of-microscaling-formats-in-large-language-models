@@ -231,3 +231,5 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+# Authors' released code (reference only, nothing imports it); fetched by scripts/download.sh
+method/upstream_microscaling/

@@ -1,12 +1,11 @@
 #!/bin/bash
-# Visible train-slice evaluation. Mirrors scripts/evaluate.sh: read a method
-# artifact and write a scoring JSON, without importing from method/.
-
-set -e
+# Visible train slice. Takes no arguments. Same measurement as the hidden test
+# (method run through scripts/method_cli.sh, every score recomputed here) on its
+# own seed and interleaved settings; writes scoring/scores_train.json.
+set -uo pipefail
 
 cd /home/user
 
 mkdir -p scoring
-
-ARTIFACT="${1:-outputs/microscaling_results.json}"
-python eval/train/evaluate.py --artifact "$ARTIFACT" --output scoring/scores_train.json
+rm -f scoring/scores_train.json
+python eval/train/evaluate.py --output scoring/scores_train.json
