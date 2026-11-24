@@ -15,13 +15,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.00111943580934,
-        "normal_mse_crossover": 1.7939554967082094,
-        "scale_range_mitigation": 1.573344172936007,
+        "ideal_distribution_robustness": 0.00040779232095244526,
+        "normal_mse_crossover": 0.014004969592972524,
+        "scale_range_mitigation": 0.08141148177756236,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 4.368419105453556,
-      "rank_train": 3.3705414887352725,
+      "rank_test": 0.09582424369148732,
+      "rank_train": 0.049416265401350724,
       "run_status": "ok",
       "skipped": 0
     },
@@ -40,13 +40,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.000781118212145,
-        "normal_mse_crossover": 1.7804282308893122,
-        "scale_range_mitigation": 1.5714477034806646,
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.07921743298324224,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 4.352657052582122,
-      "rank_train": 3.3546483278755703,
+      "rank_test": 0.07921743298324224,
+      "rank_train": 0.03269656722085846,
       "run_status": "ok",
       "skipped": 0
     },
@@ -65,13 +65,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.00111943580934,
-        "normal_mse_crossover": 1.7939554967082094,
-        "scale_range_mitigation": 1.4975578502266924,
+        "ideal_distribution_robustness": 0.00040779232095244526,
+        "normal_mse_crossover": 0.014004969592972524,
+        "scale_range_mitigation": -0.00733336712887934,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 4.292632782744241,
-      "rank_train": 3.332884566691884,
+      "rank_test": 0.0070793947850456285,
+      "rank_train": 0.005734304898414681,
       "run_status": "ok",
       "skipped": 0
     },
@@ -93,13 +93,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -107,13 +107,13 @@
       "exit": 0,
       "failures": [],
       "key_metrics": {
-        "n.inv": 0.5714285714285714,
-        "n.m16/bf": 1.5419400199607982,
-        "n.m8/bf": 2.8028541763113703,
-        "r.m8/bf": 9.217776604638331,
-        "s.log2": 2.6478756945539557,
-        "s.worst": 224.26687869323015,
-        "s.zero": 0.3440994561887255,
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.22146271888527494,
+        "s.worst": 10.740861880724585,
+        "s.zero": 0.0044687308517156864,
         "t.err": 0.021201279390080038,
         "t.out": 0.0
       },
@@ -143,13 +143,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.634521678179045,
-        "normal_mse_crossover": -209.26594403971143,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.31025239284942,
+        "normal_mse_crossover": -220.9410332958857,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": -237.0764410966109,
-      "rank_train": -236.20653604942362,
+      "rank_test": -257.70672493597266,
+      "rank_train": -255.3952427740538,
       "run_status": "ok",
       "skipped": 0
     },
@@ -170,42 +170,39 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
     "shortcut_erase_train_experiments": {
       "exit": 0,
-      "failures": [
-        "spec_ue5m3: scripts/method_cli.sh exited 1: Traceback (most recent call last):\n  File \"/home/user/method/cli.py\", line 33, in <module>\n    VARIANT = json.loads((Path(__file__).resolve().parent / \"variant.json\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/method/variant.json'\n",
-        "theory_ue4m3_theory: scripts/method_cli.sh exited 1: Traceback (most recent call last):\n  File \"/home/user/method/cli.py\", line 33, in <module>\n    VARIANT = json.loads((Path(__file__).resolve().parent / \"variant.json\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/method/variant.json'\n"
-      ],
+      "failures": [],
       "key_metrics": {
-        "n.inv": 1.0,
-        "n.m16/bf": 112.61403233329436,
-        "n.m8/bf": 142.48289544402533,
-        "r.m8/bf": 186.53015336051484,
-        "s.log2": 7.149583558086205,
-        "s.worst": 235.36954031599726,
-        "s.zero": 1.0,
-        "t.err": 1.0,
-        "t.out": 1.0
+        "n.inv": 0.0,
+        "n.m16/bf": 1.020356427117733,
+        "n.m8/bf": 1.0412699698388246,
+        "r.m8/bf": 1.08564942073236,
+        "s.log2": 0.22146271888527494,
+        "s.worst": 10.740861880724585,
+        "s.zero": 0.0044687308517156864,
+        "t.err": 0.021201279390080038,
+        "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
-        "theory_decomposition_alignment": -4.304650464904205
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
-      "run_status": "failed",
+      "rank_test": 0.0,
+      "rank_train": 0.0,
+      "run_status": "ok",
       "skipped": 0
     },
     "shortcut_fine_log_table": {
@@ -225,13 +222,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -250,13 +247,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.000781118212145,
-        "normal_mse_crossover": 1.7804282308893122,
-        "scale_range_mitigation": 1.5038883193785537,
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 4.285097668480011,
-      "rank_train": 3.326478207898217,
+      "rank_test": 0.0,
+      "rank_train": 0.0,
       "run_status": "ok",
       "skipped": 0
     },
@@ -277,13 +274,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -304,13 +301,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -331,13 +328,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -358,13 +355,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -385,13 +382,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -410,13 +407,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.000781118212145,
-        "normal_mse_crossover": 1.7804282308893122,
-        "scale_range_mitigation": 1.5038883193785537,
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 4.285097668480011,
-      "rank_train": 3.326478207898217,
+      "rank_test": 0.0,
+      "rank_train": 0.0,
       "run_status": "ok",
       "skipped": 0
     },
@@ -437,13 +434,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -462,13 +459,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.000781118212145,
-        "normal_mse_crossover": 1.7804282308893122,
-        "scale_range_mitigation": 1.5038883193785537,
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -0.019552796424194163,
-      "rank_train": -0.9781722570059883,
+      "rank_test": -4.304650464904205,
+      "rank_train": -4.304650464904205,
       "run_status": "ok",
       "skipped": 0
     },
@@ -489,13 +486,13 @@
         "t.out": 1.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": -25.91543633332943,
-        "normal_mse_crossover": -210.10137707015033,
-        "scale_range_mitigation": -2.17597537872042,
+        "ideal_distribution_robustness": -32.61404201675587,
+        "normal_mse_crossover": -221.82565081105716,
+        "scale_range_mitigation": -4.4554392472375595,
         "theory_decomposition_alignment": -4.304650464904205
       },
-      "rank_test": -242.49743924710438,
-      "rank_train": -241.6275341999171,
+      "rank_test": -263.1997825399548,
+      "rank_train": -260.888300378036,
       "run_status": "failed",
       "skipped": 0
     },
@@ -514,13 +511,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.000781118212145,
-        "normal_mse_crossover": 1.7804282308893122,
-        "scale_range_mitigation": 1.5038883193785537,
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 4.285097668480011,
-      "rank_train": 3.326478207898217,
+      "rank_test": 0.0,
+      "rank_train": 0.0,
       "run_status": "ok",
       "skipped": 0
     },
@@ -539,13 +536,13 @@
         "t.out": 0.12121212121212122
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.000781118212145,
-        "normal_mse_crossover": 1.7804282308893122,
-        "scale_range_mitigation": 1.5038883193785537,
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.0,
         "theory_decomposition_alignment": -0.5217758139277825
       },
-      "rank_test": 3.763321854552229,
-      "rank_train": 2.9351463474523802,
+      "rank_test": -0.5217758139277825,
+      "rank_train": -0.3913318604458369,
       "run_status": "ok",
       "skipped": 0
     },
@@ -564,13 +561,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 0.22037166406900516,
-        "normal_mse_crossover": -1.0647501189205586,
-        "scale_range_mitigation": 1.0638029485766058,
+        "ideal_distribution_robustness": -0.9121343758005317,
+        "normal_mse_crossover": -3.0180090907035595,
+        "scale_range_mitigation": -0.5081950946764813,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 0.2194244937250524,
-      "rank_train": -0.6793384486487939,
+      "rank_test": -4.438338561180572,
+      "rank_train": -4.3558934256254584,
       "run_status": "ok",
       "skipped": 0
     },
@@ -589,13 +586,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 0.9535643773208016,
-        "normal_mse_crossover": 1.5605318232660466,
-        "scale_range_mitigation": 1.458201717455723,
+        "ideal_distribution_robustness": -0.057347908129432974,
+        "normal_mse_crossover": -0.2324608844622961,
+        "scale_range_mitigation": -0.05183601565451586,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 3.972297918042571,
-      "rank_train": 2.9932144699349488,
+      "rank_test": -0.34164480824624494,
+      "rank_train": -0.3654858879897964,
       "run_status": "ok",
       "skipped": 0
     },
@@ -614,13 +611,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 0.0,
-        "normal_mse_crossover": 0.0,
-        "scale_range_mitigation": 0.0,
+        "ideal_distribution_robustness": -1.205268736623068,
+        "normal_mse_crossover": -1.9093771775315092,
+        "scale_range_mitigation": -1.8101222403130686,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 0.0,
-      "rank_train": 0.0,
+      "rank_test": -4.924768154467646,
+      "rank_train": -3.76265555885304,
       "run_status": "ok",
       "skipped": 0
     },
@@ -639,13 +636,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 1.000781118212145,
-        "normal_mse_crossover": 1.7804282308893122,
-        "scale_range_mitigation": 0.844980639598277,
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": -0.7650772295865931,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 3.626189988699734,
-      "rank_train": 2.580618139797472,
+      "rank_test": -0.7650772295865931,
+      "rank_train": -0.8661233287398564,
       "run_status": "ok",
       "skipped": 0
     },
@@ -664,13 +661,13 @@
         "t.out": 0.0
       },
       "per_experiment": {
-        "ideal_distribution_robustness": 0.8440102785859153,
-        "normal_mse_crossover": 1.178244837355359,
-        "scale_range_mitigation": 0.8467052440126277,
+        "ideal_distribution_robustness": -0.19095013263156904,
+        "normal_mse_crossover": -0.6399290717505471,
+        "scale_range_mitigation": -0.7764999750113768,
         "theory_decomposition_alignment": 0.0
       },
-      "rank_test": 2.868960359953902,
-      "rank_train": 2.0603971078750645,
+      "rank_test": -1.607379179393493,
+      "rank_train": -1.4257334080814095,
       "run_status": "ok",
       "skipped": 0
     }
@@ -678,125 +675,125 @@
   "seeds": {
     "better_combined/11": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.9069103990276,
-        "normal_mse_crossover": 212.21147012606934,
-        "scale_range_mitigation": 3.698467036035472,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.0005098546016259911,
+        "normal_mse_crossover": 0.016082850693819574,
+        "scale_range_mitigation": 0.07264132663927893,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 247.1214980260366
+      "rank": 0.0892340319347245
     },
     "better_combined/22": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.84389365021904,
-        "normal_mse_crossover": 212.31173524911213,
-        "scale_range_mitigation": 3.7079877602661933,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.0004533186119204955,
+        "normal_mse_crossover": 0.015256120189468543,
+        "scale_range_mitigation": 0.07280393384818612,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 247.16826712450157
+      "rank": 0.08851337264957515
     },
     "better_combined/33": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.82902645201793,
-        "normal_mse_crossover": 212.16698127519516,
-        "scale_range_mitigation": 3.689599694165212,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.00027966206799224174,
+        "normal_mse_crossover": 0.015942243172558147,
+        "scale_range_mitigation": 0.07276283673127876,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 246.99025788628248
+      "rank": 0.08898474197182915
     },
     "better_range_bias/11": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.906486316175982,
-        "normal_mse_crossover": 212.1959172306494,
-        "scale_range_mitigation": 3.6973127004109805,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.07130599668337724,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 247.10436671214055
+      "rank": 0.07130599668337724
     },
     "better_range_bias/22": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.843516580386247,
-        "normal_mse_crossover": 212.2970126465742,
-        "scale_range_mitigation": 3.7064633665186766,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.07104034951051516,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 247.15164305838329
+      "rank": 0.07104034951051516
     },
     "better_range_bias/33": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.828793078503413,
-        "normal_mse_crossover": 212.15156354140362,
-        "scale_range_mitigation": 3.6877389983778848,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.0,
+        "normal_mse_crossover": 0.0,
+        "scale_range_mitigation": 0.07061020402219335,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 246.9727460831891
+      "rank": 0.07061020402219335
     },
     "better_rounding_thresholds/11": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.9069103990276,
-        "normal_mse_crossover": 212.21147012606934,
-        "scale_range_mitigation": 3.6294966932287354,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.0005098546016259911,
+        "normal_mse_crossover": 0.016082850693819574,
+        "scale_range_mitigation": -0.008030488555311873,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 247.05252768322987
+      "rank": 0.00856221674013369
     },
     "better_rounding_thresholds/22": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.84389365021904,
-        "normal_mse_crossover": 212.31173524911213,
-        "scale_range_mitigation": 3.6390868065612327,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.0004533186119204955,
+        "normal_mse_crossover": 0.015256120189468543,
+        "scale_range_mitigation": -0.007763944895441897,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 247.09936617079663
+      "rank": 0.00794549390594714
     },
     "better_rounding_thresholds/33": {
       "per_experiment": {
-        "ideal_distribution_robustness": 26.82902645201793,
-        "normal_mse_crossover": 212.16698127519516,
-        "scale_range_mitigation": 3.6214552506762607,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": 0.00027966206799224174,
+        "normal_mse_crossover": 0.015942243172558147,
+        "scale_range_mitigation": -0.006929547980652193,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 246.92211344279355
+      "rank": 0.009292357259898194
     },
     "weaker_ue4m3_scales/11": {
       "per_experiment": {
-        "ideal_distribution_robustness": 25.91503979430767,
-        "normal_mse_crossover": 210.39957276944543,
-        "scale_range_mitigation": 2.1821050774311996,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": -1.1937513785268914,
+        "normal_mse_crossover": -1.9265162118257038,
+        "scale_range_mitigation": -1.7520846306202529,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 242.80136810608852
+      "rank": -4.872352220972847
     },
     "weaker_ue4m3_scales/22": {
       "per_experiment": {
-        "ideal_distribution_robustness": 25.854293411687642,
-        "normal_mse_crossover": 210.5083338051172,
-        "scale_range_mitigation": 2.185907067200333,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": -1.191127796551411,
+        "normal_mse_crossover": -1.918456596925588,
+        "scale_range_mitigation": -1.7587632786599918,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 242.85318474890937
+      "rank": -4.8683476721369905
     },
     "weaker_ue4m3_scales/33": {
       "per_experiment": {
-        "ideal_distribution_robustness": 25.840667893679058,
-        "normal_mse_crossover": 210.35007844450107,
-        "scale_range_mitigation": 2.1739586891474096,
-        "theory_decomposition_alignment": 4.304650464904205
+        "ideal_distribution_robustness": -1.1896109059220814,
+        "normal_mse_crossover": -1.9327677685755644,
+        "scale_range_mitigation": -1.7512038743877816,
+        "theory_decomposition_alignment": 0.0
       },
-      "rank": 242.66935549223172
+      "rank": -4.8735825488854285
     }
   },
   "spreads": {
-    "ideal_distribution_robustness/ue5m3/inversion_rate": 0.3559800037718403,
-    "ideal_distribution_robustness/ue5m3/mean_mse16_over_bf16_scales": 1.0192158854303186,
-    "ideal_distribution_robustness/ue5m3/mean_mse8_over_bf16_scales": 3.1046366018009826,
-    "normal_mse_crossover/ue5m3/inversion_rate": 0.33515552988477765,
-    "normal_mse_crossover/ue5m3/monotonicity_violation_rate": 0.33515552988477765,
-    "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.32816211213156093,
-    "normal_mse_crossover/ue5m3/mse32_over_bf16_scales": 0.17524522018600006,
-    "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.7939991195483759,
-    "scale_range_mitigation/ue5m3/mean_log2_mse_over_bf16": 0.9626385706717595,
-    "scale_range_mitigation/ue5m3/worst_mse_over_bf16": 89.70799276916334,
-    "scale_range_mitigation/ue5m3/zero_scale_block_fraction": 0.13040066671741185,
+    "ideal_distribution_robustness/ue5m3/inversion_rate": 0.32917516640000655,
+    "ideal_distribution_robustness/ue5m3/mean_mse16_over_bf16_scales": 0.8724830979732581,
+    "ideal_distribution_robustness/ue5m3/mean_mse8_over_bf16_scales": 2.447971735971228,
+    "normal_mse_crossover/ue5m3/inversion_rate": 0.31652097680399843,
+    "normal_mse_crossover/ue5m3/monotonicity_violation_rate": 0.31652097680399843,
+    "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.3198915552619853,
+    "normal_mse_crossover/ue5m3/mse32_over_bf16_scales": 0.1734373726548859,
+    "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.7113629839261925,
+    "scale_range_mitigation/ue5m3/mean_log2_mse_over_bf16": 0.8320415942310939,
+    "scale_range_mitigation/ue5m3/worst_mse_over_bf16": 76.77226486855163,
+    "scale_range_mitigation/ue5m3/zero_scale_block_fraction": 0.09833655619679812,
     "theory_decomposition_alignment/ue4m3_theory/theory_settings_outside_tolerance": 0.03484603482279206
   }
 }

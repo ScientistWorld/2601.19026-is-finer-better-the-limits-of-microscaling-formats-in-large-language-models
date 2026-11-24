@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening verification: smoke-test new CLI-based evaluators on the reference, run variants/shortcuts/paired seeds through the hidden test, regenerate reference scores, validate"
+notes: "Rerun hardening verification with preemption-safe harness (previous job's reference runs were corrupted by a preemption leaving a variant CLI installed)"

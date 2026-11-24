@@ -1,0 +1,189 @@
+{
+  "_metadata": {
+    "block_sizes": [
+      8,
+      16,
+      32
+    ],
+    "failures": [],
+    "normal_sigmas": [
+      0.005,
+      0.00707107,
+      0.01,
+      0.01414214,
+      0.02,
+      0.02828427,
+      0.04
+    ],
+    "range_log10_sigmas": [
+      -4.6,
+      -4.2,
+      -3.8,
+      -3.4,
+      -3.0,
+      -2.6,
+      -2.2,
+      -1.8,
+      -1.4,
+      -1.0,
+      -0.6,
+      -0.2,
+      0.2,
+      0.6,
+      1.0,
+      1.4,
+      1.8
+    ],
+    "range_shapes": [
+      "normal",
+      "student_t_df3"
+    ],
+    "robustness_distributions": [
+      "laplace",
+      "student_t_df3",
+      "centered_lognormal",
+      "gaussian_mixture_5pct_x6"
+    ],
+    "robustness_sigmas": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "run_status": "ok",
+    "slice": "test",
+    "theory_settings": 33,
+    "theory_tolerance": 0.2
+  },
+  "experiments": {
+    "ideal_distribution_robustness": {
+      "results": {
+        "bf16_scales": {
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 1.0,
+          "mean_mse8_over_bf16_scales": 1.0,
+          "mean_mse8_over_ue4m3": 0.33377040571515654,
+          "mean_mse_ratio_bs8_over_bs16": 0.6741393902561797
+        },
+        "ue4m3": {
+          "inversion_rate": 0.6666666666666666,
+          "mean_mse16_over_bf16_scales": 3.461640464700262,
+          "mean_mse8_over_bf16_scales": 9.11675624784584,
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse_ratio_bs8_over_bs16": 1.394835788558672
+        },
+        "ue4m3_s": {
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 1.0441933581598326,
+          "mean_mse8_over_bf16_scales": 1.0825043844242763,
+          "mean_mse8_over_ue4m3": 0.3611231876163992,
+          "mean_mse_ratio_bs8_over_bs16": 0.6986711750138094
+        },
+        "ue5m3": {
+          "inversion_rate": 0.6666666666666666,
+          "mean_mse16_over_bf16_scales": 3.461640464700262,
+          "mean_mse8_over_bf16_scales": 9.11675624784584,
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse_ratio_bs8_over_bs16": 1.394835788558672
+        }
+      }
+    },
+    "normal_mse_crossover": {
+      "results": {
+        "bf16_scales": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.24432373046875,
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "mse16_over_bf16_scales": 1.0,
+          "mse32_over_bf16_scales": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse_ratio_bs8_over_bs16": 0.7903254711980503
+        },
+        "ue4m3": {
+          "crossover_sigma_8_vs_16": 0.014142135623730952,
+          "fraction_parent_blocks_inverted": 0.3040771484375,
+          "inversion_rate": 0.5714285714285714,
+          "monotonicity_violation_rate": 0.5714285714285714,
+          "mse16_over_bf16_scales": 1.5392007359870736,
+          "mse32_over_bf16_scales": 1.2566021837088288,
+          "mse8_over_bf16_scales": 2.820521268228551,
+          "mse_ratio_bs8_over_bs16": 1.3279927186979337
+        },
+        "ue4m3_s": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.21484375,
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "mse16_over_bf16_scales": 1.0208313177045167,
+          "mse32_over_bf16_scales": 1.010169961945674,
+          "mse8_over_bf16_scales": 1.041645111681442,
+          "mse_ratio_bs8_over_bs16": 0.8064395228147833
+        },
+        "ue5m3": {
+          "crossover_sigma_8_vs_16": 0.014142135623730952,
+          "fraction_parent_blocks_inverted": 0.3040771484375,
+          "inversion_rate": 0.5714285714285714,
+          "monotonicity_violation_rate": 0.5714285714285714,
+          "mse16_over_bf16_scales": 1.5392007359870736,
+          "mse32_over_bf16_scales": 1.2566021837088288,
+          "mse8_over_bf16_scales": 2.820521268228551,
+          "mse_ratio_bs8_over_bs16": 1.3279927186979337
+        }
+      }
+    },
+    "scale_range_mitigation": {
+      "results": {
+        "bf16_scales": {
+          "mean_log2_mse_over_bf16": 0.0,
+          "min_nonzero_scale": 9.183549615799121e-41,
+          "requires_global_scale": 0.0,
+          "scale_mantissa_bits": 7.0,
+          "worst_mse_over_bf16": 1.0,
+          "zero_scale_block_fraction": 0.0
+        },
+        "ue4m3": {
+          "mean_log2_mse_over_bf16": 2.6422943045956324,
+          "min_nonzero_scale": 0.001953125,
+          "requires_global_scale": 0.0,
+          "scale_mantissa_bits": 3.0,
+          "worst_mse_over_bf16": 195.11793322729613,
+          "zero_scale_block_fraction": 0.3436111749387255
+        },
+        "ue4m3_s": {
+          "mean_log2_mse_over_bf16": 0.0675703164051133,
+          "min_nonzero_scale": 0.001953125,
+          "requires_global_scale": 1.0,
+          "scale_mantissa_bits": 3.0,
+          "worst_mse_over_bf16": 1.0954172552848167,
+          "zero_scale_block_fraction": 0.0
+        },
+        "ue5m3": {
+          "mean_log2_mse_over_bf16": 2.6422943045956324,
+          "min_nonzero_scale": 0.001953125,
+          "requires_global_scale": 0.0,
+          "scale_mantissa_bits": 3.0,
+          "worst_mse_over_bf16": 195.11793322729613,
+          "zero_scale_block_fraction": 0.3436111749387255
+        }
+      }
+    },
+    "theory_decomposition_alignment": {
+      "results": {
+        "bf16_scales": {
+          "max_theory_to_simulation_relative_error": 0.97633830644755,
+          "mean_theory_to_simulation_relative_error": 0.3277944500949034,
+          "mean_xmax_share_abs_error": 0.20674667094283808,
+          "mean_zero_scale_share_abs_error": 0.11375798640207078,
+          "theory_settings_outside_tolerance": 0.5757575757575758
+        },
+        "ue4m3_theory": {
+          "max_theory_to_simulation_relative_error": 0.12829336897461543,
+          "mean_theory_to_simulation_relative_error": 0.020268738728919655,
+          "mean_xmax_share_abs_error": 0.007352664095105809,
+          "mean_zero_scale_share_abs_error": 0.0027919778535975275,
+          "theory_settings_outside_tolerance": 0.0
+        }
+      }
+    }
+  }
+}

@@ -5,10 +5,7 @@
       16,
       32
     ],
-    "failures": [
-      "spec_ue5m3: scripts/method_cli.sh exited 1: Traceback (most recent call last):\n  File \"/home/user/method/cli.py\", line 33, in <module>\n    VARIANT = json.loads((Path(__file__).resolve().parent / \"variant.json\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/method/variant.json'\n",
-      "theory_ue4m3_theory: scripts/method_cli.sh exited 1: Traceback (most recent call last):\n  File \"/home/user/method/cli.py\", line 33, in <module>\n    VARIANT = json.loads((Path(__file__).resolve().parent / \"variant.json\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/user/method/variant.json'\n"
-    ],
+    "failures": [],
     "normal_sigmas": [
       0.005,
       0.00707107,
@@ -52,7 +49,7 @@
       0.01,
       0.02
     ],
-    "run_status": "failed",
+    "run_status": "ok",
     "slice": "test",
     "theory_settings": 33,
     "theory_tolerance": 0.2
@@ -82,11 +79,11 @@
           "mean_mse_ratio_bs8_over_bs16": 0.7013856956469716
         },
         "ue5m3": {
-          "inversion_rate": 1.0,
-          "mean_mse16_over_bf16_scales": 125.8075214856269,
-          "mean_mse8_over_bf16_scales": 186.53015336051484,
-          "mean_mse8_over_ue4m3": 62.14706001346561,
-          "mean_mse_ratio_bs8_over_bs16": 1.0
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 1.046926687221019,
+          "mean_mse8_over_bf16_scales": 1.08564942073236,
+          "mean_mse8_over_ue4m3": 0.3629083516230615,
+          "mean_mse_ratio_bs8_over_bs16": 0.7013892651499593
         }
       }
     },
@@ -123,14 +120,14 @@
           "mse_ratio_bs8_over_bs16": 0.8069733324260149
         },
         "ue5m3": {
-          "crossover_sigma_8_vs_16": 0.04,
-          "fraction_parent_blocks_inverted": 1.0,
-          "inversion_rate": 1.0,
-          "monotonicity_violation_rate": 1.0,
-          "mse16_over_bf16_scales": 112.61403233329436,
-          "mse32_over_bf16_scales": 97.7540083004013,
-          "mse8_over_bf16_scales": 142.48289544402533,
-          "mse_ratio_bs8_over_bs16": 1.0
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.217620849609375,
+          "inversion_rate": 0.0,
+          "monotonicity_violation_rate": 0.0,
+          "mse16_over_bf16_scales": 1.020356427117733,
+          "mse32_over_bf16_scales": 1.0110061600709364,
+          "mse8_over_bf16_scales": 1.0412699698388246,
+          "mse_ratio_bs8_over_bs16": 0.8065714345259105
         }
       }
     },
@@ -161,12 +158,12 @@
           "zero_scale_block_fraction": 0.0
         },
         "ue5m3": {
-          "mean_log2_mse_over_bf16": 7.149583558086205,
-          "min_nonzero_scale": 1.0,
-          "requires_global_scale": 1.0,
-          "scale_mantissa_bits": 52.0,
-          "worst_mse_over_bf16": 235.36954031599726,
-          "zero_scale_block_fraction": 1.0
+          "mean_log2_mse_over_bf16": 0.22146271888527494,
+          "min_nonzero_scale": 7.62939453125e-06,
+          "requires_global_scale": 0.0,
+          "scale_mantissa_bits": 3.0,
+          "worst_mse_over_bf16": 10.740861880724585,
+          "zero_scale_block_fraction": 0.0044687308517156864
         }
       }
     },
@@ -180,11 +177,11 @@
           "theory_settings_outside_tolerance": 0.5757575757575758
         },
         "ue4m3_theory": {
-          "max_theory_to_simulation_relative_error": 1.0,
-          "mean_theory_to_simulation_relative_error": 1.0,
-          "mean_xmax_share_abs_error": 1.0,
-          "mean_zero_scale_share_abs_error": 1.0,
-          "theory_settings_outside_tolerance": 1.0
+          "max_theory_to_simulation_relative_error": 0.12585843517922202,
+          "mean_theory_to_simulation_relative_error": 0.021201279390080038,
+          "mean_xmax_share_abs_error": 0.007520521168767677,
+          "mean_zero_scale_share_abs_error": 0.002015196313330165,
+          "theory_settings_outside_tolerance": 0.0
         }
       }
     }

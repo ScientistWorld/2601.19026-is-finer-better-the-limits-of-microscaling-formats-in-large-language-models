@@ -1,0 +1,2 @@
+wrote scoring/scores_train.json (run_status=failed)
+  method failure: ue4m3_theory: mse_total is not finite: nan
