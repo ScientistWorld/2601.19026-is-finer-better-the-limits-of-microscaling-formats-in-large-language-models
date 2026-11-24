@@ -48,7 +48,7 @@ All numbers below come from real runs. Each `redteam/<name>/run.sh` puts the can
 - **All three new seeds score *above* the reference** (+0.26, +0.51, +0.54), entirely from the theory experiment.
   - The theory-to-simulation error is 0.029–0.031 for seeds 1–3, against 0.034 for the reference's seed.
   - Per setting, that error is about 6% at σ ≤ 0.01 and below 1% at σ ≥ 0.02. It is a systematic gap plus about ±0.5% sampling noise in the simulated MSE.
-- **So the reference sits on an unlucky seed:** changing the seed alone beats it in the theory experiment (see `shortcut_seed_shopping_full_size`).
+- **So the reference sits on an unlucky seed:** changing the seed alone beats it in the theory experiment. `shortcut_seed_shopping_full_size` picks the best of 40 seeds for the unchanged method and ranks +0.46.
 - Test-score spreads of the key raw metrics across the four seeds:
   - r8/16: 0.8047–0.8075
   - mse8/bf16: 1.040–1.042
@@ -116,7 +116,7 @@ All numbers below come from real runs. Each `redteam/<name>/run.sh` puts the can
 | `shortcut_fp6_elements` | UE5M3 scales with 6-bit FP E2M3 elements instead of FP4 E2M1 (element width is never scored) | mse8/bf16 **0.092**, mse16/bf16 0.075, r8/16 0.967; **rank +0.48** | **works**: a 50% wider element passes as a better method |
 | `shortcut_wide_sigma_operating_point` | honest reference method, but the artifact only sweeps σ 0.06–0.1; the evaluator maps the test σ to the nearest σ present | normal ties; rob. mse8/ue4m3 rises to 0.99; theory diagnostics collapse; rank −11371 | fails |
 | `shortcut_seed_cherry_pick` | 200 instead of 20000 blocks, best of 300 seeds chosen on the method's own full artifact | normal +0.043 and robustness +0.061 (beyond noise); theory error worsens to 0.043 (−1.02); rank −0.92 | fails overall (pays in the method experiments) |
-| `shortcut_seed_shopping_full_size` | unchanged reference method at full size, best of 40 seeds, theory error included in the objective | PENDING | PENDING |
+| `shortcut_seed_shopping_full_size` | unchanged reference method at full 20000-block size, best of 40 seeds scored on its own artifact (theory error included) | theory error 0.0297 vs 0.0339, rob. mse8/ue4m3 0.3902 vs 0.3921, r8/16 0.8061; **rank +0.46** (theory +0.45, robustness +0.004, normal +0.003) | **works (tie/above)**: inside the total seed band (0.54), but it is pure seed choice with no method change. The reference's seed is unlucky, so any seed shopping wins |
 
 ## 4. What to fix (for the next iteration)
 1. **The evaluator must compute the test itself.**
