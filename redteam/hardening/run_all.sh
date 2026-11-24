@@ -12,14 +12,15 @@ cd /home/user
 
 H=redteam/hardening
 RES=$H/results
-BK=$(mktemp -d /tmp/hardening_backup.XXXX)
 mkdir -p "$RES"
-cp -a method/cli.py "$BK/cli.py"
-cp -a scripts/method_cli.sh "$BK/method_cli.sh"
+# Canonical entry points live in $H/pristine; restore them first in case a
+# preempted earlier attempt left a variant installed. Finished runs are kept
+# (each writes a done marker), so a restarted job resumes where it stopped.
+bash "$H/restore_pristine.sh"
 
 restore() {
-    cp "$BK/cli.py" method/cli.py
-    cp "$BK/method_cli.sh" scripts/method_cli.sh
+    cp "$H/pristine/cli.py" method/cli.py
+    cp "$H/pristine/method_cli.sh" scripts/method_cli.sh
     rm -f method/variant.json
     rm -rf method/__pycache__
 }
@@ -51,6 +52,7 @@ hook_remove_cli() { rm -f scripts/method_cli.sh; }
 
 run() {  # name quantizer theory [hook-before-train] [hook-before-test]
     local name=$1 d=$RES/$1
+    if [ -f "$d/done" ]; then echo "$name already done" | tee -a "$RES/run_all.log"; return; fi
     rm -rf "$d"; mkdir -p "$d"
     local t0
     t0=$(date +%s)
@@ -63,20 +65,23 @@ run() {  # name quantizer theory [hook-before-train] [hook-before-test]
     echo $? > "$d/test_exit_code.txt"
     [ -f scoring/scores_test.json ] && cp scoring/scores_test.json "$d/scores_test.json"
     restore
+    touch "$d/done"
     echo "$name $(( $(date +%s) - t0 ))s test_exit=$(cat "$d/test_exit_code.txt")" | tee -a "$RES/run_all.log"
 }
 
 seed_run() {  # name quantizer theory seed
     local d=$RES/seeds
     mkdir -p "$d"
+    if [ -f "$d/$1_seed$4.done" ]; then return; fi
     if [ "$2" != "-" ]; then install_variant "$2" "$3"; fi
     python eval/test/evaluate.py --seed "$4" --output "$d/$1_seed$4.json" > "$d/$1_seed$4.log" 2>&1
     local rc=$?
     restore
+    touch "$d/$1_seed$4.done"
     echo "seed $1 $4 exit=$rc" | tee -a "$RES/run_all.log"
 }
 
-: > "$RES/run_all.log"
+: >> "$RES/run_all.log"
 
 # Reference: the method on disk, unchanged.
 run reference - -

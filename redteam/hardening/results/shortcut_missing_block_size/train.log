@@ -1,2 +1,0 @@
-wrote scoring/scores_train.json (run_status=failed)
-  method failure: ue5m3: scale_rule lacks block size 16

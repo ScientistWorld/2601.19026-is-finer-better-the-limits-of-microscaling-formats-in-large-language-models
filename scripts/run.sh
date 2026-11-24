@@ -7,6 +7,7 @@ set -uo pipefail
 cd /home/user
 
 bash scripts/download.sh
+bash redteam/hardening/restore_pristine.sh
 python method/sanity_checks.py || exit 1
 
 # Fail fast if the evaluator itself is broken on the reference method.
@@ -21,6 +22,7 @@ PY
 echo "smoke train evaluation took $(( $(date +%s) - start ))s"
 
 bash redteam/hardening/run_all.sh
+bash redteam/hardening/restore_pristine.sh
 
 # Reference end to end from the final code.
 bash scripts/method.sh

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hardening harness: a stand-in for method/cli.py with swappable variants.
 
-redteam/hardening/run_one.sh copies this file to method/cli.py (next to
+redteam/hardening/run_all.sh copies this file to method/cli.py (next to
 microscaling_quant.py and microscaling_theory.py, exactly where a future agent edits
 its method) and writes method/variant.json = {"quantizer": ..., "theory": ...}.
 The evaluators then run it through scripts/method_cli.sh as they would any method.
