@@ -40,17 +40,18 @@ SEED = 260119026  # visible draw; the hidden test uses a different seed
 
 BLOCK_SIZES = (8, 16, 32)
 
-NORMAL_SIGMAS = tuple(0.005 * 2.0 ** ((k + 0.5) / 2.0) for k in range(6))  # 0.0059 .. 0.034
+# Same endpoints as the hidden test (equal difficulty at the narrow end), interleaved interior.
+NORMAL_SIGMAS = (0.005,) + tuple(0.005 * 2.0 ** ((k + 0.5) / 2.0) for k in range(6)) + (0.04,)
 NORMAL_NUM_VALUES = 2**19
 PARENT_BLOCK_SIGMA = 0.012
 
 ROBUST_DISTRIBUTIONS = ("logistic", "student_t_df5", "centered_gamma_k2", "gaussian_mixture_10pct_x3")
-ROBUST_SIGMAS = (0.00707, 0.01414, 0.02828)
+ROBUST_SIGMAS = (0.005, 0.00707, 0.01414, 0.02)
 ROBUST_NUM_VALUES = 2**18
 ROBUST_BLOCK_SIZES = (8, 16)
 
 RANGE_SHAPES = ("normal", "student_t_df3")
-RANGE_LOG10_SIGMAS = tuple(round(-4.4 + 0.4 * k, 6) for k in range(17))  # 4e-5 .. 100
+RANGE_LOG10_SIGMAS = (-4.6,) + tuple(round(-4.4 + 0.4 * k, 6) for k in range(16)) + (1.8,)  # 2.5e-5 .. 63
 RANGE_NUM_VALUES = 2**16
 RANGE_BLOCK_SIZES = (8, 16)
 

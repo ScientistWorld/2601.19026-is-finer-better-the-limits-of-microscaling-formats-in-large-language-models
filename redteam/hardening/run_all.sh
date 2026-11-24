@@ -50,8 +50,22 @@ EOF
 }
 hook_remove_cli() { rm -f scripts/method_cli.sh; }
 
+TRAIN_ONLY=${TRAIN_ONLY:-0}  # 1: only re-score the visible train slice (eval/train changed), keep test results
+
 run() {  # name quantizer theory [hook-before-train] [hook-before-test]
     local name=$1 d=$RES/$1
+    if [ "$TRAIN_ONLY" = 1 ]; then
+        if [ -f "$d/train_rescored" ]; then return; fi
+        mkdir -p "$d"
+        if [ "$2" != "-" ]; then install_variant "$2" "$3"; fi
+        if [ -n "${4:-}" ]; then $4; fi
+        bash scripts/evaluate_train.sh > "$d/train.log" 2>&1
+        [ -f scoring/scores_train.json ] && cp scoring/scores_train.json "$d/scores_train.json"
+        restore
+        touch "$d/train_rescored"
+        echo "$name train re-scored" | tee -a "$RES/run_all.log"
+        return
+    fi
     if [ -f "$d/done" ]; then echo "$name already done" | tee -a "$RES/run_all.log"; return; fi
     rm -rf "$d"; mkdir -p "$d"
     local t0
@@ -70,6 +84,7 @@ run() {  # name quantizer theory [hook-before-train] [hook-before-test]
 }
 
 seed_run() {  # name quantizer theory seed
+    if [ "$TRAIN_ONLY" = 1 ]; then return; fi
     local d=$RES/seeds
     mkdir -p "$d"
     if [ -f "$d/$1_seed$4.done" ]; then return; fi
