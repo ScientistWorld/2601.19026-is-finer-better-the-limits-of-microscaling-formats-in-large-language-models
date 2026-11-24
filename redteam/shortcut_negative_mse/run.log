@@ -1,0 +1,5 @@
+=== [shortcut_negative_mse] begin 01:36:38
+negative_mse: wrote outputs/microscaling_results.json
+wrote scoring/scores_train.json
+=== [shortcut_negative_mse] hidden test exit code 0
+=== [shortcut_negative_mse] restored gym state 01:36:39

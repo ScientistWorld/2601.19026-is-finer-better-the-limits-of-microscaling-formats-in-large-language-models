@@ -1,0 +1,125 @@
+{
+  "_metadata": {
+    "normal_sigmas": [
+      0.005,
+      0.015,
+      0.03
+    ],
+    "primary_normal_sigma": 0.015,
+    "robustness_distributions": [
+      "uniform",
+      "student_t_df3"
+    ],
+    "slice": "train",
+    "theory_sigmas": [
+      0.005,
+      0.02
+    ]
+  },
+  "experiments": {
+    "ideal_distribution_robustness": {
+      "results": {
+        "bf16_scales": {
+          "distributions_tested": 2.0,
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 1.0,
+          "mean_mse8_over_bf16_scales": 1.0,
+          "mean_mse8_over_ue4m3": 0.2793859337777641,
+          "mean_mse_ratio_bs8_over_bs16": 0.7546703284495424
+        },
+        "ue4m3": {
+          "distributions_tested": 2.0,
+          "inversion_rate": 1.0,
+          "mean_mse16_over_bf16_scales": 2.7300248411871477,
+          "mean_mse8_over_bf16_scales": 3.7020859059711633,
+          "mean_mse8_over_ue4m3": 1.0,
+          "mean_mse_ratio_bs8_over_bs16": 1.0673071479728875
+        },
+        "ue5m3": {
+          "distributions_tested": 2.0,
+          "inversion_rate": 0.0,
+          "mean_mse16_over_bf16_scales": 0.829561086961269,
+          "mean_mse8_over_bf16_scales": 0.5298481873700516,
+          "mean_mse8_over_ue4m3": 0.1486882840554549,
+          "mean_mse_ratio_bs8_over_bs16": 0.48116223068089814
+        }
+      }
+    },
+    "normal_mse_crossover": {
+      "results": {
+        "bf16_scales": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.2448,
+          "inversion_present": 0.0,
+          "monotonicity_violations": 0.0,
+          "mse16_over_bf16_scales": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse_ratio_bs8_over_bs16": 0.7921321899605673
+        },
+        "ue4m3": {
+          "crossover_sigma_8_vs_16": 0.015,
+          "fraction_parent_blocks_inverted": 0.2998,
+          "inversion_present": 1.0,
+          "monotonicity_violations": 2.0,
+          "mse16_over_bf16_scales": 1.347943214426629,
+          "mse8_over_bf16_scales": 1.8516597649598727,
+          "mse_ratio_bs8_over_bs16": 1.0881462134170428
+        },
+        "ue4m3_s": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.21205,
+          "inversion_present": 0.0,
+          "monotonicity_violations": 0.0,
+          "mse16_over_bf16_scales": 1.0216468860365833,
+          "mse8_over_bf16_scales": 1.0422835518690592,
+          "mse_ratio_bs8_over_bs16": 0.8081327940076082
+        },
+        "ue5m3": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.2144,
+          "inversion_present": 0.0,
+          "monotonicity_violations": 0.0,
+          "mse16_over_bf16_scales": 0.818037477769587,
+          "mse8_over_bf16_scales": 0.5220406977482436,
+          "mse_ratio_bs8_over_bs16": 0.5055089190819869
+        }
+      }
+    },
+    "scale_range_mitigation": {
+      "results": {
+        "ue4m3": {
+          "min_nonzero_scale": 0.001953125,
+          "requires_global_scale": 0.0,
+          "scale_bits": 8.0,
+          "scale_floor_over_primary_sigma": 0.13020833333333334,
+          "scale_mantissa_bits": 3.0
+        },
+        "ue4m3_s": {
+          "min_nonzero_scale": 0.001953125,
+          "requires_global_scale": 1.0,
+          "scale_bits": 8.0,
+          "scale_floor_over_primary_sigma": 0.13020833333333334,
+          "scale_mantissa_bits": 3.0
+        },
+        "ue5m3": {
+          "min_nonzero_scale": 7.62939453125e-06,
+          "requires_global_scale": 0.0,
+          "scale_bits": 8.0,
+          "scale_floor_over_primary_sigma": 0.0005086263020833334,
+          "scale_mantissa_bits": 3.0
+        }
+      }
+    },
+    "theory_decomposition_alignment": {
+      "results": {
+        "ue4m3_theory": {
+          "max_zero_scale_share": 0.7324184314159764,
+          "mean_theory_mse_ratio_bs8_over_bs16": 1.9250716975566733,
+          "mean_theory_to_simulation_relative_error": 0.026040265057811936,
+          "mean_xmax_share_gap_bs8_minus_bs16": 0.010301719641502269,
+          "settings_tested": 4.0
+        }
+      }
+    }
+  }
+}

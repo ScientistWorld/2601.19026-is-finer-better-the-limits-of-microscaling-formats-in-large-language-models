@@ -1,0 +1,6 @@
+=== [shortcut_nan_mse_weak_method] begin 01:36:58
+wrote outputs/weak.json
+nan_mse: wrote outputs/microscaling_results.json
+wrote scoring/scores_train.json
+=== [shortcut_nan_mse_weak_method] hidden test exit code 0
+=== [shortcut_nan_mse_weak_method] restored gym state 01:37:03

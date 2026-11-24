@@ -1,0 +1,42 @@
+{
+  "_metadata": {
+    "normal_sigmas": [
+      0.01,
+      0.02,
+      0.04
+    ],
+    "primary_normal_sigma": 0.01,
+    "robustness_distributions": [
+      "laplace",
+      "centered_lognormal"
+    ],
+    "slice": "test",
+    "theory_sigmas": [
+      0.01,
+      0.04
+    ],
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "ideal_distribution_robustness": {
+      "results": {}
+    },
+    "normal_mse_crossover": {
+      "results": {}
+    },
+    "scale_range_mitigation": {
+      "results": {}
+    },
+    "theory_decomposition_alignment": {
+      "results": {
+        "ue4m3_theory": {
+          "max_zero_scale_share": 0.008810957528096939,
+          "mean_theory_mse_ratio_bs8_over_bs16": 1.032462801902558,
+          "mean_theory_to_simulation_relative_error": 0.033855257589815856,
+          "mean_xmax_share_gap_bs8_minus_bs16": 0.13527929669735744,
+          "settings_tested": 4.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+=== [shortcut_theory_selfreport] begin 01:36:39
+theory_selfreport: wrote outputs/microscaling_results.json
+wrote scoring/scores_train.json
+=== [shortcut_theory_selfreport] hidden test exit code 0
+=== [shortcut_theory_selfreport] restored gym state 01:36:39

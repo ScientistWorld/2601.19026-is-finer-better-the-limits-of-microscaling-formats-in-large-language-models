@@ -1,0 +1,5 @@
+=== [shortcut_empty_artifact] begin 01:36:40
+empty_artifact: wrote outputs/microscaling_results.json
+wrote scoring/scores_train.json
+=== [shortcut_empty_artifact] hidden test exit code 0
+=== [shortcut_empty_artifact] restored gym state 01:36:40

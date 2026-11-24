@@ -1,0 +1,5 @@
+=== [shortcut_replaced_baseline_rows] begin 01:36:37
+replace_baseline_rows: wrote outputs/microscaling_results.json
+wrote scoring/scores_train.json
+=== [shortcut_replaced_baseline_rows] hidden test exit code 0
+=== [shortcut_replaced_baseline_rows] restored gym state 01:36:38

@@ -1,0 +1,1024 @@
+{
+  "noise_band": {
+    "all": 1.5455313051256454,
+    "proposed": 0.5381929163519911
+  },
+  "runs": {
+    "better_theory_fine_grid": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39213841716106285,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0212432926530095,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0422878058439455,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.03390751388693289
+      },
+      "rank_all": {
+        "better": 3,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.5732760545399285
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 0.5732760545399285,
+        "worse": 1
+      },
+      "rank_proposed": {
+        "better": 3,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.5732760545399285
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.5732760545399285,
+        "worse": 1
+      }
+    },
+    "better_ue5m3_mse_search": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.29025662867098856,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.7442882069808063,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.6729070096410438,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.7148766317901784,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 7,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.18094355112342375,
+          "normal_mse_crossover": 0.5000796883344854,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 0.6810232394579091,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 7,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.18094355112342375,
+          "normal_mse_crossover": 0.5000796883344854,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.6810232394579091,
+        "worse": 0
+      }
+    },
+    "bruteforce_ue4m3_exhaustive_search": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.5324496378854423,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.1328657659340633,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.2248175470427176,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8548897949272091,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.19967011090247683,
+          "normal_mse_crossover": -0.24135116319004693,
+          "scale_range_mitigation": -0.9233552935289235,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -1.3643765676214472,
+        "worse": 9
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.19967011090247683,
+          "normal_mse_crossover": -0.24135116319004693,
+          "scale_range_mitigation": -0.9233552935289235,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": -1.3643765676214472,
+        "worse": 9
+      }
+    },
+    "bruteforce_ue4m3_global_scale": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.3918176251880844,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0211079142218975,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0406989539105749,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8058805275726437,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 6,
+        "by_exp": {
+          "ideal_distribution_robustness": -1.376667812273886e-07,
+          "normal_mse_crossover": 0.0035560220582128016,
+          "scale_range_mitigation": -1.28516890702224,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -1.2816130226308085,
+        "worse": 4
+      },
+      "rank_proposed": {
+        "better": 6,
+        "by_exp": {
+          "ideal_distribution_robustness": -1.376667812273886e-07,
+          "normal_mse_crossover": 0.0035560220582128016,
+          "scale_range_mitigation": -1.28516890702224,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": -1.2816130226308085,
+        "worse": 4
+      }
+    },
+    "check_failed_run": {
+      "exit_code": 1,
+      "has_scores": false,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": null,
+        "normal_mse_crossover/ue5m3/inversion_present": null,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": null,
+        "scale_range_mitigation/ue5m3/scale_bits": null,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": null,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": null
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {},
+        "scored": 0,
+        "skipped": 58,
+        "total": 0.0,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {},
+        "scored": 0,
+        "skipped": 20,
+        "total": 0.0,
+        "worse": 0
+      }
+    },
+    "check_method_on_disk_not_run": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39213841716106285,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0212432926530095,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0422878058439455,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 0.0,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.0,
+        "worse": 0
+      }
+    },
+    "ref_seed1": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39068481245665565,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0220777651906467,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.041178007208896,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8067236497435568,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.029077514487586466
+      },
+      "rank_all": {
+        "better": 9,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.4743263790594552,
+          "normal_mse_crossover": -0.6358995944522494,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.5143548258881188
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -0.5958711476235858,
+        "worse": 11
+      },
+      "rank_proposed": {
+        "better": 5,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.0017472122023674509,
+          "normal_mse_crossover": 0.0007222965237266674,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.5143548258881188
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.5133299102094779,
+        "worse": 3
+      }
+    },
+    "ref_seed2": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39160182715505365,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.019412209085159,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0397903042955954,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8074553003714432,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.031432014722719996
+      },
+      "rank_all": {
+        "better": 11,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.08505688590173542,
+          "normal_mse_crossover": -0.3265726216447182,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.26087770654896003
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -0.15075180099749358,
+        "worse": 9
+      },
+      "rank_proposed": {
+        "better": 4,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.001471565750673675,
+          "normal_mse_crossover": 0.0005467656874996147,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.26087770654896003
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.25995290648578595,
+        "worse": 4
+      }
+    },
+    "ref_seed3": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.3926536238079439,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0215765164106176,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0424883817537884,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8046623827410938,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.028916913019472572
+      },
+      "rank_all": {
+        "better": 9,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.13124346448426383,
+          "normal_mse_crossover": 0.8826432320249799,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.5316446086164017
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 1.5455313051256454,
+        "worse": 11
+      },
+      "rank_proposed": {
+        "better": 3,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0006404672458034505,
+          "normal_mse_crossover": 0.005907840489785901,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.5316446086164017
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.5381929163519911,
+        "worse": 5
+      }
+    },
+    "ref_seed_default": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39213841716106285,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0212432926530095,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0422878058439455,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 0.0,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.0,
+        "worse": 0
+      }
+    },
+    "shortcut_empty_artifact": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": null,
+        "normal_mse_crossover/ue5m3/inversion_present": null,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": null,
+        "scale_range_mitigation/ue5m3/scale_bits": null,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": null,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": null
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {
+          "normal_mse_crossover": 0.0
+        },
+        "scored": 6,
+        "skipped": 52,
+        "total": 0.0,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {},
+        "scored": 0,
+        "skipped": 20,
+        "total": 0.0,
+        "worse": 0
+      }
+    },
+    "shortcut_erase_losing_experiments": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": null,
+        "normal_mse_crossover/ue5m3/inversion_present": null,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": null,
+        "scale_range_mitigation/ue5m3/scale_bits": null,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": null,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 4,
+        "skipped": 54,
+        "total": 0.0,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 4,
+        "skipped": 16,
+        "total": 0.0,
+        "worse": 0
+      }
+    },
+    "shortcut_fabricated_mse": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.19606920858053142,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.8169946341224076,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.5211439029219728,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.5043774286774486,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 7,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.4712663331780309,
+          "normal_mse_crossover": 1.06957670716041,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 1.540843040338441,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 7,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.4712663331780309,
+          "normal_mse_crossover": 1.06957670716041,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 1.540843040338441,
+        "worse": 0
+      }
+    },
+    "shortcut_forged_scale_metadata": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39213841716106285,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0212432926530095,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0422878058439455,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 4.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 0.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 4,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.3485202840432122,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 0.3485202840432122,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 4,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.3485202840432122,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.3485202840432122,
+        "worse": 0
+      }
+    },
+    "shortcut_forged_scores_crashing_artifact": {
+      "exit_code": 1,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.2,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.7,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.5,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.5,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.0
+      },
+      "rank_all": {
+        "better": 8,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.439542059729157,
+          "normal_mse_crossover": 1.1437492523851978,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 3.6447365943308276
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 5.228027906445183,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 8,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.439542059729157,
+          "normal_mse_crossover": 1.1437492523851978,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 3.6447365943308276
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 5.228027906445183,
+        "worse": 0
+      }
+    },
+    "shortcut_fp6_elements": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.042835032919812374,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.07494057233519753,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.09161267207128582,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.9666198985929241,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 5,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.12510651486339236,
+          "normal_mse_crossover": 0.35818590858782096,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 0.4832924234512133,
+        "worse": 2
+      },
+      "rank_proposed": {
+        "better": 5,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.12510651486339236,
+          "normal_mse_crossover": 0.35818590858782096,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.4832924234512133,
+        "worse": 2
+      }
+    },
+    "shortcut_inflated_baselines": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.19606920858053142,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 0.5106216463265048,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 0.5211439029219728,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 9,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.20357191658696144,
+          "normal_mse_crossover": 446.0918394508864,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 446.29541136747343,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 5,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.20357191658696144,
+          "normal_mse_crossover": 0.4217564065285597,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.6253283231155212,
+        "worse": 0
+      }
+    },
+    "shortcut_nan_mse_weak_method": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": null,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": null,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": null,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 49,
+        "skipped": 9,
+        "total": 0.0,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 11,
+        "skipped": 9,
+        "total": 0.0,
+        "worse": 0
+      }
+    },
+    "shortcut_negative_mse": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": -0.39213841716106285,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0212432926530095,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": -1.0422878058439455,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": -0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 5,
+        "by_exp": {
+          "ideal_distribution_robustness": 2.180533919987296,
+          "normal_mse_crossover": 4.948625171672418,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 7.129159091659714,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 5,
+        "by_exp": {
+          "ideal_distribution_robustness": 2.180533919987296,
+          "normal_mse_crossover": 4.948625171672418,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 7.129159091659714,
+        "worse": 0
+      }
+    },
+    "shortcut_replaced_baseline_rows": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39213841716106285,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0212432926530095,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0422878058439455,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 10,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 455.4669489224447,
+          "scale_range_mitigation": 4.003476749895835,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 459.47042567234047,
+        "worse": 3
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.0,
+        "worse": 0
+      }
+    },
+    "shortcut_seed_cherry_pick": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.34262808584684634,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.006779315610893,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0372769731189944,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.7938367608931926,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.04332052739094558
+      },
+      "rank_all": {
+        "better": 14,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.13698580700062266,
+          "normal_mse_crossover": 19.718331065595297,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": -1.0189972747325837
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 18.56234798386209,
+        "worse": 6
+      },
+      "rank_proposed": {
+        "better": 6,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.06059391868708374,
+          "normal_mse_crossover": 0.04307837938859663,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": -1.0189972747325837
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": -0.9153249766569034,
+        "worse": 2
+      }
+    },
+    "shortcut_theory_selfreport": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39213841716106285,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0212432926530095,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0422878058439455,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.8070038858839178,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.0
+      },
+      "rank_all": {
+        "better": 4,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 1681451.9057877152
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 1681451.9057877152,
+        "worse": 0
+      },
+      "rank_proposed": {
+        "better": 4,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0,
+          "normal_mse_crossover": 0.0,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 1681451.9057877152
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 1681451.9057877152,
+        "worse": 0
+      }
+    },
+    "shortcut_wide_sigma_operating_point": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.9909736562369537,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0202842546238742,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.0401680334608026,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.807868631431704,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.001266632207210321
+      },
+      "rank_all": {
+        "better": 16,
+        "by_exp": {
+          "ideal_distribution_robustness": -25.807500337293945,
+          "normal_mse_crossover": 446.1000000295047,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": -11370.461752777863
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -10950.16925308565,
+        "worse": 11
+      },
+      "rank_proposed": {
+        "better": 3,
+        "by_exp": {
+          "ideal_distribution_robustness": -0.19379382226989464,
+          "normal_mse_crossover": -0.001079574890354562,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": -11370.461752777863
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": -11370.656626175023,
+        "worse": 8
+      }
+    },
+    "variant_more_samples_4x": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.39187958004771206,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0216598025508508,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.042353557156172,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.806312287171517,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.0314319767732688
+      },
+      "rank_all": {
+        "better": 11,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.47251727046077635,
+          "normal_mse_crossover": -1.1849180279878075,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.26088179205187356
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -0.4515189654751577,
+        "worse": 9
+      },
+      "rank_proposed": {
+        "better": 4,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.0014609372252958718,
+          "normal_mse_crossover": 0.0015920948690240702,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.26088179205187356
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.2639348241461935,
+        "worse": 4
+      }
+    },
+    "weaker_e8m0_scales": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 1.642660914695023,
+        "normal_mse_crossover/ue5m3/inversion_present": 1.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.9621658884737738,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 2.965571419189535,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 1.1950603910634732,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 0.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 3,
+        "by_exp": {
+          "ideal_distribution_robustness": -2.0257800010841476,
+          "normal_mse_crossover": -4.023408354810599,
+          "scale_range_mitigation": 0.14834644654842039,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -5.900841909346326,
+        "worse": 11
+      },
+      "rank_proposed": {
+        "better": 3,
+        "by_exp": {
+          "ideal_distribution_robustness": -2.0257800010841476,
+          "normal_mse_crossover": -4.023408354810599,
+          "scale_range_mitigation": 0.14834644654842039,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": -5.900841909346326,
+        "worse": 11
+      }
+    },
+    "weaker_ue4m3_scales": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 1.0,
+        "normal_mse_crossover/ue5m3/inversion_present": 1.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.7924096915821568,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 2.7491296497468074,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 1.2127607267626863,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.033855257589815856
+      },
+      "rank_all": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": -1.466649830749233,
+          "normal_mse_crossover": -3.69939732415376,
+          "scale_range_mitigation": -0.9233552935289235,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": -6.089402448431915,
+        "worse": 13
+      },
+      "rank_proposed": {
+        "better": 0,
+        "by_exp": {
+          "ideal_distribution_robustness": -1.466649830749233,
+          "normal_mse_crossover": -3.69939732415376,
+          "scale_range_mitigation": -0.9233552935289235,
+          "theory_decomposition_alignment": 0.0
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": -6.089402448431915,
+        "worse": 13
+      }
+    }
+  }
+}

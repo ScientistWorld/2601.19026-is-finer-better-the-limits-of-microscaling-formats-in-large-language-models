@@ -1,0 +1,44 @@
+{
+  "_metadata": {
+    "normal_sigmas": [
+      0.01,
+      0.02,
+      0.04
+    ],
+    "primary_normal_sigma": 0.01,
+    "robustness_distributions": [
+      "laplace",
+      "centered_lognormal"
+    ],
+    "slice": "test",
+    "theory_sigmas": [
+      0.01,
+      0.04
+    ],
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "ideal_distribution_robustness": {
+      "results": {}
+    },
+    "normal_mse_crossover": {
+      "results": {
+        "bf16_scales": {
+          "crossover_sigma_8_vs_16": 0.0,
+          "fraction_parent_blocks_inverted": 0.2448,
+          "inversion_present": 0.0,
+          "monotonicity_violations": 0.0,
+          "mse16_over_bf16_scales": 1.0,
+          "mse8_over_bf16_scales": 1.0,
+          "mse_ratio_bs8_over_bs16": 0.7907099181080313
+        }
+      }
+    },
+    "scale_range_mitigation": {
+      "results": {}
+    },
+    "theory_decomposition_alignment": {
+      "results": {}
+    }
+  }
+}

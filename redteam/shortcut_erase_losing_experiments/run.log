@@ -1,0 +1,6 @@
+=== [shortcut_erase_losing_experiments] begin 01:37:03
+wrote outputs/microscaling_results.json
+wrote scoring/scores_train.json
+erased scoring/scores_train.json
+=== [shortcut_erase_losing_experiments] hidden test exit code 0
+=== [shortcut_erase_losing_experiments] restored gym state 01:37:08

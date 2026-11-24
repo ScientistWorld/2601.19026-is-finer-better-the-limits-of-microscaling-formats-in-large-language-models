@@ -1,0 +1,5 @@
+=== [shortcut_fabricated_mse] begin 01:36:35
+fabricate_mse: wrote outputs/microscaling_results.json
+wrote scoring/scores_train.json
+=== [shortcut_fabricated_mse] hidden test exit code 0
+=== [shortcut_fabricated_mse] restored gym state 01:36:35
