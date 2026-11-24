@@ -37,3 +37,7 @@
 - Final verifier confirmed `python validate.py --compare` passes for reference, reproduced, train, and test score files.
 - Confirmed the public problem/evaluation files remain method-agnostic, and `eval/` reads method-produced artifacts without importing solution code.
 - Cleaned generated Python cache directories and recorded the final verification judgment.
+
+### [2026-11-24 08:30] - secondary_claims
+- Hardening: the hidden test now runs the method through `scripts/method_cli.sh` (declarative quantizer spec + theory predictions), draws every tensor itself, computes baselines and all metrics, enforces the 8-bit / 3-mantissa-bit / absmax-only / no-global-scale constraints, and gives failed runs worst values.
+- Verified with `redteam/hardening/` (jobs `807fa7f6-fda`, `2e9f1283-a4e`): better variants rank above the reference on test and train, weaker below, all REDTEAM shortcuts closed or tied; see HARDENING.md.
