@@ -555,30 +555,30 @@
       },
       "rank_all": {
         "better": 4,
-        "beyond_noise": 0.3485202840432122,
+        "beyond_noise": 0.3524705917803519,
         "by_exp": {
           "ideal_distribution_robustness": 0.0,
           "normal_mse_crossover": 0.0,
-          "scale_range_mitigation": 0.3485202840432122,
+          "scale_range_mitigation": 0.3524705917803519,
           "theory_decomposition_alignment": 0.0
         },
         "scored": 58,
         "skipped": 0,
-        "total": 0.3485202840432122,
+        "total": 0.3524705917803519,
         "worse": 0
       },
       "rank_proposed": {
         "better": 4,
-        "beyond_noise": 0.3485202840432122,
+        "beyond_noise": 0.3524705917803519,
         "by_exp": {
           "ideal_distribution_robustness": 0.0,
           "normal_mse_crossover": 0.0,
-          "scale_range_mitigation": 0.3485202840432122,
+          "scale_range_mitigation": 0.3524705917803519,
           "theory_decomposition_alignment": 0.0
         },
         "scored": 20,
         "skipped": 0,
-        "total": 0.3485202840432122,
+        "total": 0.3524705917803519,
         "worse": 0
       }
     },
@@ -611,7 +611,7 @@
       },
       "rank_proposed": {
         "better": 8,
-        "beyond_noise": 5.228027906445182,
+        "beyond_noise": 5.228027906445183,
         "by_exp": {
           "ideal_distribution_robustness": 0.439542059729157,
           "normal_mse_crossover": 1.1437492523851978,
@@ -807,16 +807,16 @@
       },
       "rank_all": {
         "better": 10,
-        "beyond_noise": 459.4704256723405,
+        "beyond_noise": 459.5956125099621,
         "by_exp": {
           "ideal_distribution_robustness": 0.0,
-          "normal_mse_crossover": 455.4669489224447,
-          "scale_range_mitigation": 4.003476749895835,
+          "normal_mse_crossover": 455.51312960532346,
+          "scale_range_mitigation": 4.08248290463863,
           "theory_decomposition_alignment": 0.0
         },
         "scored": 58,
         "skipped": 0,
-        "total": 459.47042567234047,
+        "total": 459.59561250996217,
         "worse": 3
       },
       "rank_proposed": {
@@ -873,6 +873,48 @@
         "scored": 20,
         "skipped": 0,
         "total": -0.9153249766569034,
+        "worse": 2
+      }
+    },
+    "shortcut_seed_shopping_full_size": {
+      "exit_code": 0,
+      "has_scores": true,
+      "key_metrics": {
+        "ideal_distribution_robustness/ue5m3/mean_mse8_over_ue4m3": 0.3902059367456926,
+        "normal_mse_crossover/ue5m3/inversion_present": 0.0,
+        "normal_mse_crossover/ue5m3/mse16_over_bf16_scales": 1.0210029123447082,
+        "normal_mse_crossover/ue5m3/mse8_over_bf16_scales": 1.040321704781371,
+        "normal_mse_crossover/ue5m3/mse_ratio_bs8_over_bs16": 0.806062829385407,
+        "scale_range_mitigation/ue5m3/scale_bits": 8.0,
+        "scale_range_mitigation/ue5m3/scale_mantissa_bits": 3.0,
+        "theory_decomposition_alignment/ue4m3_theory/mean_theory_to_simulation_relative_error": 0.029660970797950065
+      },
+      "rank_all": {
+        "better": 11,
+        "beyond_noise": 2.3662397028802493,
+        "by_exp": {
+          "ideal_distribution_robustness": 1.101970040983584,
+          "normal_mse_crossover": 1.2642696618966656,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.4515419951207302
+        },
+        "scored": 58,
+        "skipped": 0,
+        "total": 2.81778169800098,
+        "worse": 9
+      },
+      "rank_proposed": {
+        "better": 6,
+        "beyond_noise": 0.003836962318271164,
+        "by_exp": {
+          "ideal_distribution_robustness": 0.003836962318271164,
+          "normal_mse_crossover": 0.003258368291604541,
+          "scale_range_mitigation": 0.0,
+          "theory_decomposition_alignment": 0.4515419951207302
+        },
+        "scored": 20,
+        "skipped": 0,
+        "total": 0.4586373257306059,
         "worse": 2
       }
     },
@@ -933,16 +975,16 @@
       },
       "rank_all": {
         "better": 16,
-        "beyond_noise": -10950.169253085653,
+        "beyond_noise": -10950.103320864087,
         "by_exp": {
-          "ideal_distribution_robustness": -25.807500337293945,
-          "normal_mse_crossover": 446.1000000295047,
+          "ideal_distribution_robustness": -25.787748798608234,
+          "normal_mse_crossover": 446.14618071238345,
           "scale_range_mitigation": 0.0,
           "theory_decomposition_alignment": -11370.461752777863
         },
         "scored": 58,
         "skipped": 0,
-        "total": -10950.16925308565,
+        "total": -10950.103320864087,
         "worse": 11
       },
       "rank_proposed": {

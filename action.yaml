@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam: run 26 candidate/shortcut runs (each runs the hidden scripts/evaluate_test.sh with no args) and rank them vs the reference"
+notes: "Redteam job 2: full-size seed-shopping shortcut (40 seeds of the unchanged reference method) through the hidden test, then re-rank"

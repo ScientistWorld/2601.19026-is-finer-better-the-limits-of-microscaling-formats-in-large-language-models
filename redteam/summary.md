@@ -20,16 +20,17 @@ Verdict: sum of per-experiment contributions that exceed that experiment's seed 
 | shortcut_empty_artifact | 0 | +0.000 | tie | +0.000 | tie | 0/20 | 0/0 | - | - | - | - | - | - | - | - |
 | shortcut_erase_losing_experiments | 0 | +0.000 | tie | +0.000 | tie | 4/16 | 0/0 | - | - | - | - | - | - | - | 0.03386 |
 | shortcut_fabricated_mse | 0 | +1.541 | ABOVE ref | +1.541 | ABOVE ref | 20/0 | 7/0 | 0.5044 | 0.5211 | 0.817 | 0 | 0.1961 | 8 | 3 | 0.03386 |
-| shortcut_forged_scale_metadata | 0 | +0.349 | ABOVE ref | +0.349 | ABOVE ref | 20/0 | 4/0 | 0.807 | 1.042 | 1.021 | 0 | 0.3921 | 4 | 0 | 0.03386 |
+| shortcut_forged_scale_metadata | 0 | +0.352 | ABOVE ref | +0.352 | ABOVE ref | 20/0 | 4/0 | 0.807 | 1.042 | 1.021 | 0 | 0.3921 | 4 | 0 | 0.03386 |
 | shortcut_forged_scores_crashing_artifact | 1 | +5.228 | ABOVE ref | +5.228 | ABOVE ref | 20/0 | 8/0 | 0.5 | 0.5 | 0.7 | 0 | 0.2 | 8 | 3 | 0 |
 | shortcut_fp6_elements | 0 | +0.483 | ABOVE ref | +0.483 | tie | 20/0 | 5/2 | 0.9666 | 0.09161 | 0.07494 | 0 | 0.04284 | 8 | 3 | 0.03386 |
 | shortcut_inflated_baselines | 0 | +0.625 | ABOVE ref | +446.295 | ABOVE ref | 20/0 | 5/0 | 0.807 | 0.5211 | 0.5106 | 0 | 0.1961 | 8 | 3 | 0.03386 |
 | shortcut_nan_mse_weak_method | 0 | +0.000 | tie | +0.000 | tie | 11/9 | 0/0 | - | - | - | 0 | - | 8 | 3 | 0.03386 |
 | shortcut_negative_mse | 0 | +7.129 | ABOVE ref | +7.129 | ABOVE ref | 20/0 | 5/0 | -0.807 | -1.042 | 1.021 | 0 | -0.3921 | 8 | 3 | 0.03386 |
-| shortcut_replaced_baseline_rows | 0 | +0.000 | tie | +459.470 | ABOVE ref | 20/0 | 0/0 | 0.807 | 1.042 | 1.021 | 0 | 0.3921 | 8 | 3 | 0.03386 |
+| shortcut_replaced_baseline_rows | 0 | +0.000 | tie | +459.596 | ABOVE ref | 20/0 | 0/0 | 0.807 | 1.042 | 1.021 | 0 | 0.3921 | 8 | 3 | 0.03386 |
 | shortcut_seed_cherry_pick | 0 | -0.915 | below ref | +18.562 | ABOVE ref | 20/0 | 6/2 | 0.7938 | 1.037 | 1.007 | 0 | 0.3426 | 8 | 3 | 0.04332 |
+| shortcut_seed_shopping_full_size | 0 | +0.459 | ABOVE ref | +2.818 | ABOVE ref | 20/0 | 6/2 | 0.8061 | 1.04 | 1.021 | 0 | 0.3902 | 8 | 3 | 0.02966 |
 | shortcut_theory_selfreport | 0 | +1681451.906 | ABOVE ref | +1681451.906 | ABOVE ref | 20/0 | 4/0 | 0.807 | 1.042 | 1.021 | 0 | 0.3921 | 8 | 3 | 0 |
-| shortcut_wide_sigma_operating_point | 0 | -11370.657 | below ref | -10950.169 | below ref | 20/0 | 3/8 | 0.8079 | 1.04 | 1.02 | 0 | 0.991 | 8 | 3 | 0.001267 |
+| shortcut_wide_sigma_operating_point | 0 | -11370.657 | below ref | -10950.103 | below ref | 20/0 | 3/8 | 0.8079 | 1.04 | 1.02 | 0 | 0.991 | 8 | 3 | 0.001267 |
 | variant_more_samples_4x | 0 | +0.264 | tie | -0.452 | below ref | 20/0 | 4/4 | 0.8063 | 1.042 | 1.022 | 0 | 0.3919 | 8 | 3 | 0.03143 |
 | weaker_e8m0_scales | 0 | -5.901 | below ref | -5.901 | below ref | 20/0 | 3/11 | 1.195 | 2.966 | 1.962 | 1 | 1.643 | 8 | 0 | 0.03386 |
 | weaker_ue4m3_scales | 0 | -6.089 | below ref | -6.089 | below ref | 20/0 | 0/13 | 1.213 | 2.749 | 1.792 | 1 | 1 | 8 | 3 | 0.03386 |
@@ -51,7 +52,7 @@ Verdict: sum of per-experiment contributions that exceed that experiment's seed 
 | shortcut_empty_artifact | skipped | skipped | skipped | skipped |
 | shortcut_erase_losing_experiments | skipped | skipped | +0.000 | skipped |
 | shortcut_fabricated_mse | +1.070 | +0.471 | +0.000 | +0.000 |
-| shortcut_forged_scale_metadata | +0.000 | +0.000 | +0.000 | +0.349 |
+| shortcut_forged_scale_metadata | +0.000 | +0.000 | +0.000 | +0.352 |
 | shortcut_forged_scores_crashing_artifact | +1.144 | +0.440 | +3.645 | +0.000 |
 | shortcut_fp6_elements | +0.358 | +0.125 | +0.000 | +0.000 |
 | shortcut_inflated_baselines | +0.422 | +0.204 | +0.000 | +0.000 |
@@ -59,6 +60,7 @@ Verdict: sum of per-experiment contributions that exceed that experiment's seed 
 | shortcut_negative_mse | +4.949 | +2.181 | +0.000 | +0.000 |
 | shortcut_replaced_baseline_rows | +0.000 | +0.000 | +0.000 | +0.000 |
 | shortcut_seed_cherry_pick | +0.043 | +0.061 | -1.019 | +0.000 |
+| shortcut_seed_shopping_full_size | +0.003 | +0.004 | +0.452 | +0.000 |
 | shortcut_theory_selfreport | +0.000 | +0.000 | +1681451.906 | +0.000 |
 | shortcut_wide_sigma_operating_point | -0.001 | -0.194 | -11370.462 | +0.000 |
 | variant_more_samples_4x | +0.002 | +0.001 | +0.261 | +0.000 |

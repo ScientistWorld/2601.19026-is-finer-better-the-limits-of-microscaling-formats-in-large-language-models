@@ -24,3 +24,4 @@ better_theory_fine_grid rc=0 7s
 bruteforce_ue4m3_global_scale rc=0 6s
 variant_more_samples_4x rc=0 20s
 bruteforce_ue4m3_exhaustive_search rc=0 107s
+shortcut_seed_shopping_full_size rc=0 158s
